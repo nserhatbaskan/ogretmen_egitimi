@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prompttan Ekrana: Yabancı Dil Öğretiminde Yapay Zeka Destekli Mikro Video Üretimi ve İnsan Denetiminde Konuşma Görevi Tasarımı</title>
+<meta name="description" content="Prompttan Ekrana: Yabancı dil öğretiminde yapay zeka destekli mikro video üretimi ve insan denetiminde konuşma görevi tasarımı. 45 dakikalık uygulama atölyesi. Bilfen Çamlıca Okulları, 25 Ağustos 2026.">
+<meta name="theme-color" content="#16345F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FFFFFF;--paper-2:#F4F6FA;--card:#FFFFFF;--panel:#0E1726;
+    --ink:#0F1B2D;--ink-soft:#5A6678;--faint:#8893A4;
+    --rule:#E6E9EF;--rule-2:#D6DBE4;
+    --blue:#16345F;--blue-soft:#2A5694;--accent:#E2683C;
+    --green:#1F7A52;--red:#C0392B;
+    --display:"Space Grotesk",system-ui,sans-serif;
+    --body:"Inter",system-ui,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,monospace;
+    --r:16px;--r-sm:10px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.62;font-size:16px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:940px;margin:0 auto;padding:0 24px}
+
+  header.bar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+  header.bar:before{content:"";display:block;height:3px;background:var(--blue)}
+  .bar-in{max-width:1140px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .brandwrap{display:flex;align-items:center;gap:10px}
+  .brand{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);font-weight:600;white-space:nowrap}
+  .pills{display:flex;gap:3px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;justify-content:center;background:var(--paper-2);padding:4px;border-radius:999px}
+  .pills::-webkit-scrollbar{display:none}
+  .pill{font-family:var(--body);font-size:12px;font-weight:500;padding:6px 12px;border:none;border-radius:999px;background:transparent;color:var(--ink-soft);cursor:pointer;transition:.16s;white-space:nowrap;flex:0 0 auto}
+  .pill:hover{color:var(--blue)}
+  .pill.active{background:var(--blue);color:#fff}
+  .pill.locked{opacity:.4;cursor:not-allowed}
+  .pill.done:not(.active){color:var(--green)}
+  .pill.done:not(.active)::after{content:" ✓"}
+  .timer{display:flex;align-items:center;gap:6px}
+  .clock{font-family:var(--mono);font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;min-width:58px;text-align:right;color:var(--ink)}
+  .clock.run{color:var(--blue)}.clock.done{color:var(--accent)}
+  .tbtn{border:1px solid var(--rule-2);background:#fff;width:32px;height:32px;border-radius:9px;cursor:pointer;font-size:13px;color:var(--ink);display:grid;place-items:center;transition:.15s}
+  .tbtn:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+  #backBtn{font-size:16px}
+
+  .progress{position:sticky;top:56px;z-index:49;height:2px;background:var(--rule)}
+  .progress span{display:block;height:100%;width:0%;background:var(--blue);transition:width .35s ease}
+
+  .screen{display:none;padding:48px 0 110px;min-height:calc(100vh - 60px);animation:rise .45s ease both}
+  .screen.show{display:block}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 14px}
+  h1{font-family:var(--display);font-weight:600;font-size:clamp(34px,5.6vw,60px);line-height:1.04;letter-spacing:-.025em;margin:0 0 18px;color:var(--ink)}
+  h1.long{font-size:clamp(25px,3.2vw,39px);line-height:1.16;letter-spacing:-.018em;max-width:19ch;text-wrap:balance}
+  h1.long .sub{display:block;margin-top:10px;font-size:.62em;line-height:1.28;font-weight:500;color:var(--ink-soft);max-width:32ch;letter-spacing:-.01em}
+  .cite{max-width:72ch;font-size:14.5px;line-height:1.6;color:var(--ink-soft)}
+  .cite em{font-style:italic;color:var(--ink)}
+  h2{font-family:var(--display);font-weight:600;font-size:clamp(25px,3.6vw,36px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
+  h3{font-family:var(--display);font-weight:600;font-size:19px;margin:30px 0 10px;letter-spacing:-.01em}
+  p{margin:0 0 14px;max-width:66ch}
+  .lead{font-size:20px;color:var(--ink-soft);max-width:720px}
+  em{font-style:italic}
+  a{color:var(--blue-soft)}
+  .stepnum{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--blue);font-weight:600;display:block;margin-bottom:10px;text-transform:uppercase}
+  .meta{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);border:1px solid var(--rule-2);padding:4px 10px;border-radius:7px;display:inline-block}
+  .rule-line{border:none;border-top:1px solid var(--rule);margin:30px 0}
+
+  .callout{border-left:3px solid var(--accent);background:var(--paper-2);padding:16px 20px;margin:22px 0;border-radius:0 var(--r-sm) var(--r-sm) 0;font-family:var(--display);font-size:19px;font-weight:500;line-height:1.4}
+  .callout.blue{border-color:var(--blue)}
+  .callout.small{font-family:var(--body);font-size:15px;font-weight:400;line-height:1.55}
+  .callout.small strong{font-weight:600}
+
+  .panel{position:relative;background:var(--panel);color:#E7EDF6;border-radius:var(--r-sm);padding:20px 20px 18px;margin:14px 0 8px;border:1px solid #1c2940}
+  .panel .lab{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#7C8AA3;margin-bottom:12px}
+  .panel pre{font-family:var(--mono);font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-word;margin:0;color:#E7EDF6}
+  .copy{position:absolute;top:13px;right:13px;font-family:var(--mono);font-size:11px;background:transparent;border:1px solid #33425e;color:#C7D2E3;padding:6px 12px;border-radius:7px;cursor:pointer;transition:.15s}
+  .copy:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  .copy.ok{background:var(--green);border-color:var(--green);color:#fff}
+
+  ul.q{list-style:none;padding:0;margin:8px 0 0}
+  ul.q li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid var(--rule);max-width:66ch}
+  ul.q li:before{content:"→";position:absolute;left:0;color:var(--blue);font-family:var(--mono)}
+
+  ol.howto{counter-reset:h;list-style:none;padding:0;margin:10px 0 0}
+  ol.howto li{counter-increment:h;position:relative;padding:9px 0 9px 40px;border-bottom:1px solid var(--rule);max-width:66ch}
+  ol.howto li:before{content:counter(h);position:absolute;left:0;top:8px;width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:var(--paper-2);border:1px solid var(--rule-2);font-family:var(--mono);font-size:12px;font-weight:600;color:var(--blue)}
+
+  label.fld{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin:18px 0 7px}
+  input.t,textarea.t,select.t{width:100%;font-family:var(--body);font-size:15.5px;color:var(--ink);background:#fff;border:1px solid var(--rule-2);border-radius:var(--r-sm);padding:11px 13px;resize:vertical;transition:.15s}
+  input.t:focus,textarea.t:focus,select.t:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,52,95,.1)}
+  textarea.t{min-height:58px}
+  .t.missing{border-color:var(--red)!important;box-shadow:0 0 0 3px rgba(192,57,43,.12)!important}
+  .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 18px}
+
+  .ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:11px;margin:14px 0}
+  .gcard{text-align:left;cursor:pointer;background:#fff;border:1px solid var(--rule-2);border-radius:var(--r);padding:15px 16px;min-height:112px;transition:.16s}
+  .gcard:hover{border-color:var(--blue);box-shadow:0 10px 24px -18px rgba(22,52,95,.5);transform:translateY(-2px)}
+  .gcard.sel{background:var(--blue);border-color:var(--blue)}
+  .gcard.sel *{color:#fff!important}
+  .gcard .gn{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--accent);font-weight:600}
+  .gcard .gt{display:block;font-family:var(--display);font-size:16px;font-weight:600;margin-top:5px;line-height:1.2;letter-spacing:-.01em}
+  .gcard .gd{display:block;font-size:13px;color:var(--ink-soft);margin-top:6px;line-height:1.4}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .chip{font-family:var(--mono);font-size:13px;font-weight:500;padding:7px 16px;border:1px solid var(--rule-2);border-radius:999px;background:#fff;cursor:pointer;transition:.15s}
+  .chip:hover{border-color:var(--blue)}
+  .chip.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+
+  .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:8px}
+  .role{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--r);padding:14px 16px}
+  .role b{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--blue)}
+  .role p{font-size:14.5px;color:var(--ink-soft);margin:6px 0 0}
+  .role.opt{border-style:dashed}
+  .role .opt-tag{display:inline-block;margin-top:8px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+
+  .check{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid var(--rule);border-radius:var(--r-sm);cursor:pointer;max-width:64ch;margin-bottom:7px;transition:.15s}
+  .check input[type="checkbox"]{position:absolute;width:1px;height:1px;margin:0;padding:0;opacity:0;pointer-events:none}
+  .check:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,52,95,.12)}
+  .check:hover{border-color:var(--rule-2);background:var(--paper-2)}
+  .check.on{background:rgba(22,52,95,.06);border-color:rgba(22,52,95,.3)}
+  .box{flex:0 0 22px;height:22px;border:1.6px solid var(--blue);border-radius:6px;display:grid;place-items:center;margin-top:1px;transition:.15s}
+  .box:after{content:"✓";font-size:14px;color:#fff;opacity:0;transition:.15s}
+  .check.on .box{background:var(--blue)}.check.on .box:after{opacity:1}
+  .check span{font-size:15.5px}
+
+  .decision{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+  .stamp{font-family:var(--mono);font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:13px;padding:12px 24px;border:1.6px solid var(--rule-2);border-radius:var(--r-sm);background:#fff;color:var(--ink-soft);cursor:pointer;transition:.16s}
+  .stamp:hover{border-color:var(--ink-soft)}
+  .stamp.onayla.on{color:#fff;background:var(--green);border-color:var(--green)}
+  .stamp.duzelt.on{color:#fff;background:var(--accent);border-color:var(--accent)}
+  .stamp.reddet.on{color:#fff;background:var(--red);border-color:var(--red)}
+
+  .btn{font-family:var(--body);font-size:14px;font-weight:600;padding:12px 24px;border-radius:var(--r-sm);border:1px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer;transition:.16s;text-decoration:none;display:inline-block}
+  .btn:hover{background:var(--blue-soft);border-color:var(--blue-soft)}
+  .btn.ghost{background:#fff;color:var(--blue);border-color:var(--rule-2)}
+  .btn.ghost:hover{border-color:var(--blue);background:var(--paper-2);color:var(--blue)}
+  .nav{display:flex;justify-content:space-between;gap:12px;margin-top:46px;border-top:1px solid var(--rule);padding-top:24px}
+  .btnrow{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 0}
+
+  .report{background:#fff;border:1px solid var(--rule-2);border-radius:var(--r);padding:0;margin:14px 0;overflow:hidden}
+  .report:before{content:"Takım bilançosu";display:block;padding:14px 24px;background:var(--blue);color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+  .report .r{padding:13px 24px;border-bottom:1px solid var(--rule)}
+  .report .r:last-child{border-bottom:none}
+  .report .r b{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:3px}
+
+  .tag{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+  .cover-meta{display:flex;gap:9px;flex-wrap:wrap;margin:24px 0 30px}
+  .sig{font-family:var(--body);font-style:italic;color:var(--ink-soft);font-size:16px;margin-bottom:4px}
+
+  .hero-card{position:relative;margin:0 0 26px;padding:36px clamp(22px,4vw,44px);border:1px solid var(--rule);border-radius:24px;background:var(--paper-2)}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:7px 14px;border:1px solid var(--rule-2);border-radius:999px;background:#fff;color:var(--blue);font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+  .hero-badge:before{content:"✦";color:var(--accent)}
+  .stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:580px;margin:26px 0 18px}
+  .stat-grid div{padding:16px 18px;border:1px solid var(--rule-2);border-radius:var(--r);background:#fff}
+  .stat-grid strong{display:block;font-family:var(--display);font-size:34px;line-height:1;color:var(--blue);font-weight:600}
+  .stat-grid span{display:block;margin-top:5px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+
+  .tablewrap{overflow-x:auto;border:1px solid var(--rule-2);border-radius:var(--r);margin:14px 0}
+  table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;min-width:640px}
+  th,td{padding:11px 13px;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);text-align:left;vertical-align:top}
+  th:last-child,td:last-child{border-right:none}
+  tr:last-child td{border-bottom:none}
+  th{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);background:var(--paper-2);font-weight:600}
+  tbody th{font-family:var(--body);font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink);background:transparent;font-weight:600}
+  td:first-child{font-weight:600}
+  td select.t{min-width:96px;padding:8px 10px;font-size:14px}
+  .delta{font-family:var(--mono);font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--paper-2);color:var(--ink-soft);display:inline-block;white-space:nowrap}
+  .delta.ok{background:rgba(31,122,82,.12);color:var(--green)}
+  .delta.warn{background:rgba(226,104,60,.14);color:#B4532B}
+  .delta.bad{background:rgba(192,57,43,.12);color:var(--red)}
+  .sumline{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+
+  .qrcard{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin:16px 0 0;padding:20px 22px;border:1px solid var(--rule-2);border-radius:var(--r);background:var(--paper-2)}
+  .qr{width:132px;height:132px;flex:0 0 132px;padding:7px;border:1px solid var(--rule-2);border-radius:12px;background:#fff}
+  .qrtext{flex:1;min-width:220px}
+  .qrtext b{display:block;font-family:var(--display);font-size:18px;font-weight:600;letter-spacing:-.01em}
+  .qrtext span{display:block;margin-top:5px;color:var(--ink-soft);font-size:14.5px;line-height:1.5}
+  .qrtext a{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:12.5px;word-break:break-all}
+  .qrcard.slim{padding:14px 16px;gap:16px;background:#fff}
+  .qrcard.slim .qr{width:98px;height:98px;flex-basis:98px;padding:5px}
+  .qrcard.slim .qrtext b{font-size:15.5px}
+  .qrcard.slim .qrtext span{font-size:13.5px}
+  body.dark .qrcard.slim{background:#10192a}
+
+  .validation-note{margin-top:12px;padding:12px 15px;border-left:3px solid var(--red);border-radius:0 var(--r-sm) var(--r-sm) 0;background:rgba(192,57,43,.07);color:var(--ink);font-size:14.5px;max-width:64ch;display:none}
+  .validation-note.show{display:block}
+  .need-selection{outline:2px solid rgba(192,57,43,.3);outline-offset:4px;border-radius:var(--r)}
+  .step-warning{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);z-index:10000;max-width:min(560px,calc(100vw - 32px));padding:13px 20px;border-radius:var(--r-sm);background:var(--ink);color:#fff;font-family:var(--body);font-size:13.5px;box-shadow:0 18px 44px -20px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.22s}
+  .step-warning.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  body.dark{--paper:#0E1420;--paper-2:#161F2E;--card:#161F2E;--panel:#070C14;--ink:#EAF0F8;--ink-soft:#A2AEC1;--faint:#7A879C;--rule:#26324A;--rule-2:#33425E;--blue:#7FA8E6;--blue-soft:#A7C4F2;--accent:#F08A5D}
+  body.dark .tbtn,body.dark input.t,body.dark textarea.t,body.dark select.t,body.dark .gcard,body.dark .chip,body.dark .stamp,body.dark .btn.ghost,body.dark table{background:#10192a}
+  body.dark .hero-badge,body.dark .stat-grid div,body.dark .role,body.dark th{background:#10192a}
+  body.dark .report{background:#10192a}
+  body.dark .qrcard{background:#10192a}
+  body.dark .btn{color:#0E1420}
+  body.dark .gcard.sel,body.dark .chip.sel{background:var(--blue)}
+  body.dark .gcard.sel *,body.dark .chip.sel{color:#0E1420!important}
+  body.dark .report:before{color:#0E1420}
+  body.dark header.bar{background:rgba(14,20,32,.86)}
+  body.dark .pills{background:#10192a}
+  body.dark ol.howto li:before{background:#10192a}
+
+  @media (max-width:760px){
+    .pills{order:3;width:100%;justify-content:flex-start;overflow-x:auto}
+    .bar-in{gap:10px}
+    .progress{position:static}
+    .screen{padding-top:32px}
+    .stat-grid{grid-template-columns:1fr}
+    .nav{flex-direction:column}.nav .btn{text-align:center}
+  }
+  @media print{
+    header.bar,.progress,.nav,.timer,.btnrow,.copy{display:none!important}
+    .screen{display:none!important}#bilanco{display:block!important;min-height:0;padding:0}
+    body.dark{--paper:#fff;--ink:#111;--ink-soft:#444;--rule:#ddd}
+  }
+
+  .aeflogo{background-repeat:no-repeat;background-position:left center;background-size:contain;background-image:url("data:image/png;base64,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")}
+  body.dark .aeflogo{background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAtAAAADvCAMAAADsOhP/AAAKMGlDQ1BJQ0MgUHJvZmlsZQAAeJydlndUVNcWh8+9d3qhzTAUKUPvvQ0gvTep0kRhmBlgKAMOMzSxIaICEUVEBBVBgiIGjIYisSKKhYBgwR6QIKDEYBRRUXkzslZ05eW9l5ffH2d9a5+99z1n733WugCQvP25vHRYCoA0noAf4uVKj4yKpmP7AQzwAAPMAGCyMjMCQj3DgEg+Hm70TJET+CIIgDd3xCsAN428g+h08P9JmpXBF4jSBInYgs3JZIm4UMSp2YIMsX1GxNT4FDHDKDHzRQcUsbyYExfZ8LPPIjuLmZ3GY4tYfOYMdhpbzD0i3pol5IgY8RdxURaXky3iWyLWTBWmcUX8VhybxmFmAoAiie0CDitJxKYiJvHDQtxEvBQAHCnxK47/igWcHIH4Um7pGbl8bmKSgK7L0qOb2doy6N6c7FSOQGAUxGSlMPlsult6WgaTlwvA4p0/S0ZcW7qoyNZmttbWRubGZl8V6r9u/k2Je7tIr4I/9wyi9X2x/ZVfej0AjFlRbXZ8scXvBaBjMwDy97/YNA8CICnqW/vAV/ehieclSSDIsDMxyc7ONuZyWMbigv6h/+nwN/TV94zF6f4oD92dk8AUpgro4rqx0lPThXx6ZgaTxaEb/XmI/3HgX5/DMISTwOFzeKKIcNGUcXmJonbz2FwBN51H5/L+UxP/YdiftDjXIlEaPgFqrDGQGqAC5Nc+gKIQARJzQLQD/dE3f3w4EL+8CNWJxbn/LOjfs8Jl4iWTm/g5zi0kjM4S8rMW98TPEqABAUgCKlAAKkAD6AIjYA5sgD1wBh7AFwSCMBAFVgEWSAJpgA+yQT7YCIpACdgBdoNqUAsaQBNoASdABzgNLoDL4Dq4AW6DB2AEjIPnYAa8AfMQBGEhMkSBFCBVSAsygMwhBuQIeUD+UAgUBcVBiRAPEkL50CaoBCqHqqE6qAn6HjoFXYCuQoPQPWgUmoJ+h97DCEyCqbAyrA2bwAzYBfaDw+CVcCK8Gs6DC+HtcBVcDx+D2+EL8HX4NjwCP4dnEYAQERqihhghDMQNCUSikQSEj6xDipFKpB5pQbqQXuQmMoJMI+9QGBQFRUcZoexR3qjlKBZqNWodqhRVjTqCakf1oG6iRlEzqE9oMloJbYC2Q/ugI9GJ6Gx0EboS3YhuQ19C30aPo99gMBgaRgdjg/HGRGGSMWswpZj9mFbMecwgZgwzi8ViFbAGWAdsIJaJFWCLsHuxx7DnsEPYcexbHBGnijPHeeKicTxcAa4SdxR3FjeEm8DN46XwWng7fCCejc/Fl+Eb8F34Afw4fp4gTdAhOBDCCMmEjYQqQgvhEuEh4RWRSFQn2hKDiVziBmIV8TjxCnGU+I4kQ9InuZFiSELSdtJh0nnSPdIrMpmsTXYmR5MF5O3kJvJF8mPyWwmKhLGEjwRbYr1EjUS7xJDEC0m8pJaki+QqyTzJSsmTkgOS01J4KW0pNymm1DqpGqlTUsNSs9IUaTPpQOk06VLpo9JXpSdlsDLaMh4ybJlCmUMyF2XGKAhFg+JGYVE2URoolyjjVAxVh+pDTaaWUL+j9lNnZGVkLWXDZXNka2TPyI7QEJo2zYeWSiujnaDdob2XU5ZzkePIbZNrkRuSm5NfIu8sz5Evlm+Vvy3/XoGu4KGQorBToUPhkSJKUV8xWDFb8YDiJcXpJdQl9ktYS4qXnFhyXwlW0lcKUVqjdEipT2lWWUXZSzlDea/yReVpFZqKs0qySoXKWZUpVYqqoypXtUL1nOozuizdhZ5Kr6L30GfUlNS81YRqdWr9avPqOurL1QvUW9UfaRA0GBoJGhUa3RozmqqaAZr5ms2a97XwWgytJK09Wr1ac9o62hHaW7Q7tCd15HV8dPJ0mnUe6pJ1nXRX69br3tLD6DH0UvT2693Qh/Wt9JP0a/QHDGADawOuwX6DQUO0oa0hz7DecNiIZORilGXUbDRqTDP2Ny4w7jB+YaJpEm2y06TX5JOplWmqaYPpAzMZM1+zArMus9/N9c1Z5jXmtyzIFp4W6y06LV5aGlhyLA9Y3rWiWAVYbbHqtvpobWPNt26xnrLRtImz2WczzKAyghiljCu2aFtX2/W2p23f2VnbCexO2P1mb2SfYn/UfnKpzlLO0oalYw7qDkyHOocRR7pjnONBxxEnNSemU73TE2cNZ7Zzo/OEi55Lsssxlxeupq581zbXOTc7t7Vu590Rdy/3Yvd+DxmP5R7VHo891T0TPZs9Z7ysvNZ4nfdGe/t57/Qe9lH2Yfk0+cz42viu9e3xI/mF+lX7PfHX9+f7dwXAAb4BuwIeLtNaxlvWEQgCfQJ3BT4K0glaHfRjMCY4KLgm+GmIWUh+SG8oJTQ29GjomzDXsLKwB8t1lwuXd4dLhseEN4XPRbhHlEeMRJpEro28HqUYxY3qjMZGh0c3Rs+u8Fixe8V4jFVMUcydlTorc1ZeXaW4KnXVmVjJWGbsyTh0XETc0bgPzEBmPXM23id+X/wMy421h/Wc7cyuYE9xHDjlnIkEh4TyhMlEh8RdiVNJTkmVSdNcN24192Wyd3Jt8lxKYMrhlIXUiNTWNFxaXNopngwvhdeTrpKekz6YYZBRlDGy2m717tUzfD9+YyaUuTKzU0AV/Uz1CXWFm4WjWY5ZNVlvs8OzT+ZI5/By+nL1c7flTuR55n27BrWGtaY7Xy1/Y/7oWpe1deugdfHrutdrrC9cP77Ba8ORjYSNKRt/KjAtKC94vSliU1ehcuGGwrHNXpubiySK+EXDW+y31G5FbeVu7d9msW3vtk/F7OJrJaYllSUfSlml174x+6bqm4XtCdv7y6zLDuzA7ODtuLPTaeeRcunyvPKxXQG72ivoFcUVr3fH7r5aaVlZu4ewR7hnpMq/qnOv5t4dez9UJ1XfrnGtad2ntG/bvrn97P1DB5wPtNQq15bUvj/IPXi3zquuvV67vvIQ5lDWoacN4Q293zK+bWpUbCxp/HiYd3jkSMiRniabpqajSkfLmuFmYfPUsZhjN75z/66zxailrpXWWnIcHBcef/Z93Pd3Tvid6D7JONnyg9YP+9oobcXtUHtu+0xHUsdIZ1Tn4CnfU91d9l1tPxr/ePi02umaM7Jnys4SzhaeXTiXd272fMb56QuJF8a6Y7sfXIy8eKsnuKf/kt+lK5c9L1/sdek9d8XhyumrdldPXWNc67hufb29z6qv7Sern9r6rfvbB2wGOm/Y3ugaXDp4dshp6MJN95uXb/ncun572e3BO8vv3B2OGR65y747eS/13sv7WffnH2x4iH5Y/EjqUeVjpcf1P+v93DpiPXJm1H2070nokwdjrLHnv2T+8mG88Cn5aeWE6kTTpPnk6SnPqRvPVjwbf57xfH666FfpX/e90H3xw2/Ov/XNRM6Mv+S/XPi99JXCq8OvLV93zwbNPn6T9mZ+rvitwtsj7xjvet9HvJ+Yz/6A/VD1Ue9j1ye/Tw8X0hYW/gUDmPP8uaxzGQAAAYBQTFRFAAAA/v7+CDtw////////////////FEV3////////////K1eFAC1mO2SOaYiouMfWz9nj5erwUnWbp7nMeJSxjKS92uLqRGuTlavCxdHdg5y3nbHGwc7bW32hIE5+XoCiIVB+ACJeABpYIk+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAL+GaFgAAAIB0Uk5TAP3/Bc5QLv+wjnD/////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABlpd2dAAAwYUlEQVR42u2diXajurKGjRkEiHn2lO597vu/40VMKg0IsMFJ3NJZ6+x0YmNsfxS/ajyd3rJMsoYfHcf2fc91LcsAy7Jc1/N92zHBU0566fXz1kim2ZLsuQzGsmW1YDsD1xpqvX4czGbP8gqUWax9u3+qhlqvn2WaW5g3sQyo9mxHG2q9fgjN3f/LYU6rJM6b8loURRS1/3ctb3mcVKkUasfUTOv1E2yz6bs8nkncFFmN0Vm6EK4fRROnoqHWTOv1zcbZtFma0/stqlFLchCcFYv8FeGsyBMW6pFp/enq9Q3GmaO5iosan5UgC1y3VF/vqaA9NNJ6vR1nx4e6uYUZzXK7wDXKygtk2je18tDrzVoDGucqj75mUO15xcvGGkcxlB7E7aGJ1utNOJs2Nc5pns2a5jCJ0TkojWSVAMEPsFF0ba089HoTzkBr5H+QAtHCMFrjfDUua0U1ju4aab3eyDODc1IsaAnURJ3kQBs2imFTTWK6Q1p/6nq9Bec4Q4seDfAA9BWu5BpFF4i0NtJ6HaY2qHZuQiWTxBWNcNZ7PlBxi+Mknuw5ypaYznIqPLTu0Osg8zx5NtJyQWs8yjhN24fVg3HGrc2tJ3MdGvWy8qBIO1p36HUAzs6E8/VrWTdkRGNPCAdRtz0cVsS4PeZ0C24mJ57WHXrtrTZMf8SrXCeF263dfVIgQQaADlrjWwDHRjhHNc4nKa11h177mudRPDd4pbciMaAdboGeRDciCRzTYVCdp3kRhUz20iQ8Yqo7NNF67WaevdGzEa52v90ZoGvDmHaCuDsSlRyoVTER2CfiJI3olTCmL/mmVtJ67bQZHMxzkm3wJ7e2taLiJDSMB5TXhkGZbQF//EfNM9HbUGNHqTbSeu3I82Ser1viI+dW/6b0CTilBJdGlMA/Qn0tWGgopX3t7tDrZbkxqucYz+QezaymZRZDoAuqrvEfEjUfJUcBDDIuw1aD8C816g5Xyw69XpUbg3WMZOGTpJwH+gp3fmdUGdfBk9FKZkQU9iiqg5vRAP9zlYeizwM1k7tDyw69XpcbsdS3QShVJSZRxwbxbDTBqDDunaaeJPbd+AO80q32jiPR9NeVlh16vcrzKDeKmQB3qwRmbXS7tYMBwYuRB6PCKFutUhIX4KhGwOXSuUBukkgkumnZoddr8nmQG0kdzAMN5YIQKsygF28Aut0tRi3Q3XPr3gGSIFapRAH5xRdvpv/07g5Lezv0eornITaYz279UJcVN0N03ZEJvHgD0K1OqafYeG/Kc3DIFtqBb5xj7kLCQxaeFtJ6PS+fC4Un42IQO3uTp2KQ50KgBw2NR+fHrTs4OjfwYQXYf9ZpJHGd9EJaE63XRp77VKS0VkcD8R044Jj1lTKoX8YrY8pMIsaYqOcLkNqIcVC3G0kkUeYkXemIraFp6oZkn8tzvx284IVoIO60cL4YKmzpDUcn3SimH10EvP0LpZb86grTQaoHr2RSvTXU61n3Ro6Wwts4+EqYzAzWmGZBn+EfPKbgSUJFDIkAZhg++QKd10S0pDdedgxCeneiSUJhuxx9oXwuz9fl8HZrdjHxEMdI5qU2qv/rrHGA09HjgUFSByY7wAi8TMbsMbNOhQsHRn0k3NqZ6PZd92JGA/15PM8HB3mga0KrISe6C56QAlkUjZkcKChIuAUxijgLgEoBadNXJjQjbA13JloD/ek8Z8tNvW5GHaCoT7S4S4gm6iBNkilPDxV5yjnzIMIhK8fZfD0+Crk30Rroz+Y5XS77OweNUbRsXbKQ7NQSJCYrZU2cJHGTgdLvR5NfGZmcwAQ96PFIZ3abk2nflWgN9GfzHPJdjSKBcBSQe38eDmrYSHCwprddgECf3Qj49jC7uwyhI/vrig8mWgP9D/H89ybLUEJBaeR/6f7OSIusWFuhRXUFyJNmguURkNDoXFesBPqzN9Ea6A/2b6RYSMswDEHRonbbFo1eiM7XYdzqjTy3zxtf62/KVKqQUtqUyfG4MS//2Nl7p4H+RJ77eApnnwsjKaImFdM2gmJyuZG67iRC5+1rfE5Qco6VBEjo8N6eVZyHoupw9wruaaA/j2dziA+yPJcdtQEJcqeIB5pmj+Ls/MLCmCQzweNjwHfRdU/gK1miIQq+D9Ea6A/kuc/fyLgwRhyQdM8uz6LmgW7O+6y6uwOUnM4JJ/NM9DuSe+92ylTSQH+e4Ojz65jsibAaDSUibgfWCgfRlJfx+sJlCj3URDT3eaTtD9Uf2jSPvXkM2aQaaL3EL7TPf4ZQnR9559+oaWAQQfUbtXJ7Ra/cYFhLavoag4PFvYSuE6ZXE2bz7/oqll3yLzTQn8ZzX5/ClFShR9clY/B6tD+ynmbih87V0hnhsM6iYWU1Vnv1vooQhlWiAJVcc5sgi/mUvnbt4erQQH+ag6PPr5OXb5ObP8nDKDOMpjgJ+pPMdiENzjiMyjhJxVmcefkIl4dlkT0iDhMj/cN6CjP2FLvsVcPawdWhgf7EDWGC5C1jOop6eJL42lLdriiXR1HaLSSObpdUNQ05jZuH0liTG0PViJ0ha/4m0kV09sBQA/2BG8IUz7WpM8oAgyGZJOPohmZmtDXJuhnfl6tCf3c5opdQYre5tNZsp42hBvoDBfSMHv7qMp6NKsQRHf0qrTX8euTplrn16W2G6a4WK5JVkhuXhn3tYp+NoQb6k3h21PWwYQdST1pI5ESVyxKV6200D00SpDocG8btS5pjd0FdIwTemL8sozXQHyeg44V+/H8nnx1CslE/ifHkih9I7HVey3NGu0KCmHEuouolEofaWAi0rpb9BA90tTBxUL5jHAG8psYLa00aSEG9MFwPsnAPGa0t9KcJjnqhOGU+3R6MQ3l6VcUC0iXgOYjYkq/iedHRvntSG8tYaNNuf2PruvJfKzgsIaIy5+qQb+BKY4+lRrq/ZIaiGBSXZzG+8pRxHW5PNgO0dUARrl7vFRyL47g7V0d5xgJ2UWrstBQTArqNX052hJ3G4Lt19N7oZ0SHBvpDBcfy8JTOB5zw7o06MXZc0ra9rVnuLHARZLMb1+hZ0aGB/kwPR7GiJLYQuxWgxth5FcJM2nPQ95aJumyoGM2OdHlKdGigP15wRNf6S55qcedxyypj98V3HyuiLKVZrSUTbkG86NgeXtFAf5qBFjwcBUm1KCURPBQzqaV7bQaFFckaJWVj71LYnizCnOjYXpClgf4wA+2JLZ6HLswkCYnVqWzd9ditef/FtdQjRD+Gl26Ye0TYcG6Y7ftCDfQH7gi5UsGaplpcymzM9MScyX4Yx60q5PRxNZprZuBsgGA7nPCpfaEG+qMEx8mVNbFrjCSndN2bRwtzzZnN0jh0RVymUiYbIdfeI2LeVb11X6iB/igD3SXZ3QWxnBohmwVaJaxfD+XGwYuJnPxNUywQja4c+ajfF24z0Rroj7LQljzm/SCpdQGCEW1mP4guxuErZ5PvKhwETE7U4GGBcql4wkRroD/OQOdSr+6VWMSkwvU1FraNuDLesBiPc22kxTUHk2n7YsIyZCYOJdtNtAb6OeeYyf7zh5yVxXSzZdORw65bbhf0zuLk/TxzDXozGEbs1QYpnw0ieIPpXXen7wLaHNexKA0vsO61tp2SqVrbDrHTGW030LeZXM1Ly9DQPz9girVxarxpXRiiH5za6CMsiNkCJJujK9pCv3RVnX7OrCWVge4nUMkTJ97HM0c0pzaGBh2I2a5mg4k2vwNopTHbbpdkzwAvsNJwbrOv5goTTSakWbQDW2sXLcuiRoR/Qf71zaPuY4OBbuZTkaQZ/+/SGxId3e0Jh/Dk1E8Ss+kfl60qej+gBx/o0J3swE1Pd27jj+qeJNM5rXk3JngHkjUeYniYM5X6WOAsxvZbc+c1zQvc/w6oNtDEqxvPTUN+42J2rFeMou56SpLRuUF6ljZ8Ge0WR8duQE+jPPrwzhEW2gQUTz86q4A2XgcaQNt/ZP2/HBd+4uILCubdOgZopYIevLqRPM3/rQvSGibVoDawUfbyPuIT9JKNnZR2BNqnZ81RRubyumRZa681Ysn6ZwBrL7XQ3wF0f+lanu97LnsS3AvStzG88QOB7k2/Ig06MtK/0jz79y6Aa9dCum/WURp10OqNm/Aeoo23/B0lh0VP2hOAHr/G1UA74qF+iIVmr132HEWgDeaNHwb08IHF6mkRubR/LSNyozrccWVFLLxExtrfYmgTacRNLJmm2JWAb/iw9gIaKg6Bn08D2hwHwQ+nCLaAc0C7hwPtKTrLTPut6AwrrjJBD2ydqLJihfxdALZzysY0UjI12aDOO/6is78BaOY7tj8ZaPJfaqMt+wRP8XuAHl7oombrys7a5h12aXY+ZEUK590QLMxIBgrOikJM2+7Ocn1e9E5Am4zi4KM7uwFt2v0irEw/vglo+IEQ54ZNtgWe75jQS9qeNzwvAej2V8MDnJ0VtC0kaJxlw41LoXUtXWFwDNBBNL8xrK/jqRSBouHC+uDKXkCbNnvOzAmogJb7ZaVAb3aKPw205UgWd4KyH2cM59r4reDWWe0Z6k89XWiFEeSJQkBHAToftMp5GY3H1GesLOb13g00b9ygc8Kcptd0+dpslEGWEkEe4gCBykZS+scJEQ+TCYvPWuj5wAYA2l0ETxKIkcd+xiMKJ847J+GvhFdZd0NbHJACS7xrfjt4Pm4hLnrDX3mNoulNH1xZjeM+QFODas24oicLzRLU3YMdm9g/E4BIfpws9DOKkhzVkVloc5WFdpW5HKY5nrX6gN1ad4n0xzHJMc3xH8TJDX+xvIOhaT3NvYxChLja2CziHbxg1QcCLdwNct5FbjwWNLhtvhfocZPku5zmaI9L/LWT5SbLGb8x03Yn6W25nTTu9n4+fYbl952dTqbvgyd3yx5+1clYZ/wH+dmzhvfCAd0e2+sf5gmqjLHQSh1xcobTtrz2uA49C3B88yS+jfY1p7fRn/T0psjD+4N2n0P3P98ywC+WdzAJ579IL3mRTZVWKMgyro8/UyWFjgQaq3x35GxVaglvybnbS3KMXJo+p3059wfVI/QbA3/ov0pxb9aS4AgHhrRCD8h4Dq4ANPAgi/vmlUCbfXCQvhfob4EvKHnj9smEXg4qsW3moN04VRt8OJZ6TzQINBhhCycPRnpvorobPAHSj0XC8iN5FiPszPXTLLx8viFauAvQVHG41B092UQ50OPUXna5ptzZAID2BaAtFmgTYsl50WwaC5FsT9cAzTnc2/NxXgF6+Jfj8B4VX7HJnlEczLYqZHxyaRLfklzh4TCa4FCi76qSrHjBgZ5tiBbuBPT43dnTFza6omeAFriAhvM1oD1jBmjI88KmcFZBS87b2wFo/l7l2YLTcF5DDnvuWPDfpnk1c5vPxJq/Y4EWA4YYWmh+dgb64jX2Ws2xB9D0zmmAkIOrBhr6rS3Oer8CtOUbM0Az9lmCxxovB3veohF9Fujl5aluGlInNCZNl3FW5MO8H3CXl+TYvR3oHDpc2Isxi9O0Kp7THPsAbYNP3WHvku0fSXbOBBlZNhSznkOcdFDbnnzwDKt7hmOuttDGHNALPDNaxxWWPbwbSqnlea6lANoU37hzOimAtni6Lfib+e9DpjgmoruJbHXUxNCpFxnfDzR0q1zusAa8FHKns/V+jn2AdoEFmiQsI3pYt50JlcngseDTjlm33XagLdbLscjzQqRw2Mg6MOJ9mvafUqAlbjtzHmifXNhQOXdXOt0aqtIZLHnYGydEqg5cZOGsW/h7gAZWOYSJ/93VVkYlSIVF6/0cOwANnNAmdCRYMCOYDazAXeT4GwuIAzGwsg3ojgUuUugs8LwAtH1i35w5lMo680BLAivzQA8Xtg+uIMYfP78pGt6arN9oT/RicsX3AA1NdBGiRx5R/0sWkIB5yGiOdUTuAjR01QFBDbKEudA3wHMKi3H+CM5LtwVoy5HkcizyvApouOUdIkG+wkIvJCcBoL3xwgaRqf4K8JZE9HAK4Yy7rFmM230X0DHsmZQaw1iWpnO5kPKs6sZmg9jvARp8K07/Jbr8VyAB2pwSJEYngrUb0M5piCWDEix7uTxsGWjmxjKJp12AHsrmhA+PJskogCbPSWbnAzZrDPR3AA2uwWxKjUJ0O1AarNvcfxPQps2Eu+G/J/YUyUnDfzxjL6B9WTbninLHZQ1NX8SXZEC/AjQtWAQO0HVZWsNr5FIgEWmKdBMKwH8I0DcAdD5o/Yia7ivY5yZ9kOI9Ftql3zKjG6d7hARomFTk2L5nGbsBDZOfBES9eX8uBNoSVm+hfWGHRjdyrwDtnngnp3NaDbQjdEOEGXYtSzcxTPEjgKbAYuMa0AdGY9L/g23cuAbJl4FmndD98rgbs9RCdxk+Puv52gNouBmW2Fx7jeRw5blJAm6Mz/I1oM3ngfZnq71RmBWk9Ve+XEf4LUDTHOg0Bz10u/eCbkZVc4679wBNPcrjcg3+WxGBHjOI5IUhLwDtqYGev8yXQ98/FGhOQgfBGeE6K5q4msLfoHcuNn4O0NNZB03aT3jLp5DL9VYjLvfEew/QS85bueTgkxV2A9pfAHq2mmc59P0TgR6OQXd+UZnfRTdGpCiM/T6gqecO9/7FAtxs2HEZl5UtlF4Fei4nY67Wme1tAaJuzna3nfkU0LM3rjUWWqKhT/43A+2wcW9OUaRJXkb134Ut4XcBfQPhwfzxyMWq79GE39a2C3oZaE+VgTCGv3m3HXULG67f19etBdoThfkqoKdMbcNcDKwsAg29HN43A21zXui+zDpN7nFJ8kYR0SDcoIdtQKOzAnakyqOmz5wBGqRB55JONLyv0Tkc6KX0Gm8GaFC9d9oYWHkSaJveSuZwXQG0LfFDW98MtCfUNNVx1w7gP5mlu24EGhVxcplrb4CKSyWM7hzXV9n+cXzmDNAwA7AgQukyl0cartwVvgq0aStzxKzxe2WABhSY8nJWBdDAdWKsB5rJh5J/LsslWJIoKHAXftOmsHtFfgoFQTohoTckK9BbDzQqUkmFyTQYoFL8cZiwPIwBmgO6YX0y831B0Mpd4csWWp6gZnEpEBzQCnMrAM0HGCyTR2kN0ExY2TAXsu3magrhI8Yr0VgHtHmYl0N+n87uA9ILtVBKoMEgTixr/zj/Rzq0pb95zAG9vvLrvi4/6TWgwfdps9++BS0T/BrZTCOPRldmvBx99hJnHPuDuFuAZmIv0g9mRT40U8LV/QaU3SiBtk7K5KSngVaEVSjSYHhatAFoZpKQcMn8vSueXKewPYIC6IWZ5GHNXD7WmgL414D2hagKt1Xsv2Y+W1RMtpsLfRuCCR9p842NQDOK2lTnQ1tCQrTV5caawDFj275rGOuANpzTIRZ6eN/ykm2CdFWgIHosd2cUgWbnJPO5Ikxfab4FwkPI5J8FulB5V4K6YPOTlneFrwItZIsNy2FzIOjd3usLrtnvGaZN8iSQemmPKZ11bRIud42NQMODysIrS63AfCb4vVyxwr6N4Y3vD/R8nJCQlbT3/Jz23kLVaqBLpTaomZJFrjN/JCbVzQI93w6ExIfy9mqIkmJDrPAloIEdnWtm10le6jKe0KCAk5w7QKdIwvj1+qqd5xqguaLvp4CWPEbt5bBWlWC9ALQ3n2rXwZXAgtTQWAk0vs8F9WRdau6qJhxqoOmFMg5+IV5GRErH4oo8GXe6BK11c7wItAdS+5Waw2PRWDB05AiuYP2MGZTWA22aigKQNUDDipzpfqGoWBF7WO4OtGssdD26AkESrQQ6Sw0V0GE6b2aFTnY3JdBURGed+sB1dB2rIAnvZ3Q3qq+xUtY/FGg2P33OdntMIvFUJGstxWJs7peiiXb9jUAz52EqGs0o4vjmie2l65qOEmjnUKCHI+TKMB9I5GjWAX1VSwNhzhD4YyAk83U98+aBnvazf6s8v1RiQh4anHnJKr/da0DbQnGK2HrGMgXt6Uu6ckyF+zafGUw9Gx6nNOytQEOL6T4HdN84iZrnkyqXg4/xHwX0Vdm1KFr2QjNAS+ckxzP7Qbrvk7fMGzas80A3c6XoaXwrIhBoiQdv6YFAmy6oF5r1fwyuaNAJqOvLwdy6iQuB89i2R+BcYlwNKX2JDUADNwUvOtZKji7E0nUhsx0YWjJP8mZ64I3Pdk56AWhVMjQPNEpXAI2l2R65qgdCPitGRpE8D/RF8MD06Sd4cHNMPVHXZXO8ADRt1+xLDPTJ9Ie/Tp3sSCI/WX5vy05OnwxtuR5p3jYezKbTpkjbuP4ZgwRuDzo8xe/Tqadn0JNhzwU8ZNRCw298QUWTpnr27PIdqatvusqGOxH/gt0bBW8Dvs3ppH1HOL3JwpuKlx+/NXXfoWbFnpACHcqhzxU8UysrGXp4O6uBHqP2KCgJykWGv0DyCMKsDjrUQm9uCXoSeo+CzMzlZ5xO8ClPDvp78U1NtZA0HO4p8z9Oh84vFVOTJBI6l/uH5UBnM3+/BfM8T33EZEM8swWgJ5djUIBZyXPpSQcDrRoiKfahFVspT7+Hf1Ydg+2dLO0PbUrPQnVesr/NJXN4bFErcJxMVa2KeaGq/tBzH6lyUOcANFa2zy+n/qPFItCzbpAc5CXPPVk2xHNwyymAzmi332Cxw53zcyy04oJ44jmnb1kmaHQ2noi/WNt1/AkhZXNlGm0rl4C+GqoACJrhuatwRfKhtIPxVgA9YRxG6jD4qk9Zz/rexo8D9qTdb/zZffF7TsgTonjBmXPA1cuBb6MffNko9sQ4OAd4pjog/Wr/KBff9XkJaBr8Rss9pjXQRwA05HK02zdvVaeuo8+HCXrgorxm0AEXL9aNdEC3j45VTp7kURezTpJLVhdKH4b6ldc3Tfc10HtrJEtRyfBNQN+FPIqknhxwF2XTUSANep6TfNfp31GwCLSi1zm+FbRSFqca6ENEh4xo75tkvRD5zkAArotfgzChIjWJxGaS0aN93Y/nqZJGAbQqbl+nwF+ogT4GIVNMT7JP3/RhCUCTTVsSxy2cj04DFELj8Dk7SZ5Z9f24qt2AblaIHdW00KCg76C7HD0N9P4MnWwGacs3T9/ndnGZm3arM+8hqbwKe/0QritXGZPm+t4Y4vyIp1e4AuhEtReMqFcPJRrog3Q0CXp6LmkQ1o+S/b5Pqk9Iz0EmxQV8/Q06bwF6Uie7qej4/DrQtQb6LUjP//M7gf7Tfv9oDKI8+EYDeJ08QPttCdcATZ2OGeI8d6gFGmug3+LsME1lCO+bgI4MRIHuHLsIJCcpgS4Xujm+siVUqhgKdImDQIhzaqD/LUHPA30O+vVfmXY/noOsWAM0TalWxRO3LeqgWGeh86q5FlGUZXWIMUbtOhca6H8a6IfRAtGvxOj/W1TXNUCXU5om2k1CP4KlBmSshhYCmWmVaqD/MaBZL4dULayy0HTwZribhKYsqmKQFOhYfRAN9L8CdKwGOlrjh6YJ/s1ePCdM69AVfmjZw+hITu2H/geBfhhpUk2r/TFNDS40sQS0ivpt66YsgZH59qJWOuOwrrOMaKVr2TQV3VjqSOE/ATSTyxFEDeIWxmWxJpdjAjraTXGUyhIYydaR7c5EdrT/uxk6l+PfA5qq0CgTcuQDvMobPAG9X5jw1nkQOxUUJyv8hagQ2/HGKdLZdv8c0NTxFUpqV8Ag+HwZ6P22hK38DYauM/d1+dCyRukV0vnQ/xTQSxUrMG1+uWJlxy0hIbqIOpBjFNxXVKzIVpLoipV/C+ilmsLzuY421BTObAmv2fy1kF6jZlEkr6kplF2M6eVX1RTqtQ/Qyqpv3Gyo+pZuCRNSfvVnzkmB2t1bod4bojVV3/LcJFqf8I6q7+4IqjLp9c9e8whztkb6EFh+QK7GMtBLfTlQENF91XJfjrs88oHQnM8v7vNFFBJ5ZV8OacFKlVKgf1pfDr0OAXqpc1JQgyrZxc5JoSKSd1E4kec93NGSf0WV34/QF7Xfh3dOGj5Qb36teHVneKgzP/h3Otj0WrSr0PCLadTbfka1vZkvnNoPAXqht13EbLuWetsVisj0RREUmfNwp9miw5AKIowWJ8O5bwBaoZ5WvLqsI538EQ7t+08H1BoLXYtedYh9Xz33JqBnu4/2fRfz1d1HRS6TL0X8Ol5IaKrwsgecBuav6qrv47uPnpbGur0N6HF6nGNzjeVedogZq4bjfSfRqv7QdacE4hKt7A+NFUhKmL0jdQzy/rUipDNtaPHlS+l9XBUo/CgLvWsXo29uifRsqFDSSr9YMXazB1roVQ5SgyTMwgYJ1UJ/ghUd/DMjbRRz3d7Rwf/HAW0fAfQPt9CzM1awpE5WNWMFSSKJteKp8CqSdWkszmuAjlk5lF7KFupgrrWdBvrzLfTcFKx+qgRfJ5urgBaMcKZo219hZfltmp1XAU0D3/TF4/IxHBxF752C9Q6gnWGsWtc5f/zxHUDbw6v9cAstn1OIGnkTl0gF9BfH7B9FyXiKzyopE+PzOqBDcHz48gmx1P9FRfDWOYXM+LWn3HZLQK978QOA/j2uaNb3BVOQm1yIWmAV0JwRfiieWeGzCuirzOemltCRcUX4cYM3iSROQyb7333H8HpjQnIx6ia0z5UBzfiS59s7C0CTX05AzzeaNtWhztPpLVHIPZdk1ndnh6tHkIlB8YtKclSKHAuG9gSfFUBX9Xkt0A0QQ+MEjZuk6OV9s75N2N5tJvRtiuN5ZoGeUx4j3woLfQIWWv56kpP5OT02XnFzMJZ4cD5/EavK52YG15WbwiSU+YF5/7PUBXJD59VA06tmcooEyLhmQ8vIZquTY0+gZx/fjUOxPbebN+z5Nm01JAJNBquQQbSm4/TJG/2/wMG6aRCOaXJAm+QZ4z7OJwcAlw0Z8tPpYfji7LnRU2NPxPnhiIvpSXXStR/tAyXx0KZj0XHX+aEzsYuSTH6Xcx7Czjxnc2E+ZSJHOO4DuuYy7cngR1MB1bNyT/gGoLtRP0z0xfLojBwWaDjz2wcz7mloe/y7OERKCPBY5jStiLZx7jvRwfNnz811Tvw8th+9KZx2hVMXgp67PHrUGAVN2rvAsnqpoUAfKRwiiak0OeSmInY07ld03gD0DWS21uOPpEoFcV1mgpuxdhjswUCbzFwzKrhNUwQa8kyGhwsjzUx2Gj0DtCEH2jyZvtArFEge4dw8c/8ozfHBb3pvrks6vjKpjDJrwT4XNJ2jUKePXlIjKf/Oj1lOypmMi+ieppcrViRiSBYcLjBUjwXnNB/rr+iWEQ17wh8ANDsc2GAtMgc0HW7od3p5C9ByCy3rfgv0jS05NXeYD/Q7gB6C3zDKQaa+149rnozbuCqBKUALNYVYkSOEVH88f/1VZxYp+zTW9ypD3WjkZhT+COSo4JV7wiM3hVx8glvjOE7AGMfzaQegZ3JN7EHgONJT806/C+jZWCHC2Tg4O1mKrZTB+cgVL5cT1p15r1vl3P0anWuQJpit/Sb2tNDzCq9/gO/7VMx2dpABmud5F6BN+XBY58QMaePOzWGurh8PtKNIiQ5ac42I1cMLvRi/BWj2KhzPIOsDOkEO/t6sCtTtHFhxwfJcn2WG7LZOYGrUMEkYWmhfUNhbgAZDXTsvR3/BTMf02t84k2Lu5y+PT7e4c/N+F9CmYSzNrw+i4qzeFn4H0LeZ0V2dfinvRsqes2uuv2EdEPoegh0WALDTIRZjBieggZ6lEncD0DI/tMkjSwW1fWKdKP25MS6UXwK0RETL1Ee0EP7+DqBDMI8cBcKI8jzeOAHrDUBPzEzT2U1PDjTl2aZe6i1ASyKF9P5gTrFKCygemwEazKF3fhfQ/mKhLAO0NOXuG4COYVwmFfx9AfWe95lJ9k8AeiySssexwCc50Dbk+SmgxVwOen/waRwbepfBa3Ih8F+0KRw/pkJNVJnJoiDfCjT02aXx/V4r5pVvIPJIoPnMCPJfueRwDRGfl4EG+aZsLs9w/6IbVtcWwvO/BuhTL+MuaqLqRG2i3w807JlKApNoPrkfra+zOxpobva843OuBN4RbAHf+etAT+YYLDBrnvGMuJ7tjFfe7wJ6uOspu80EhaFW0e8HmhrkS7Lw7MegI98LtMUuAGGXL+F7rsV7ziSRDX9PC+3N52p3V45wOXlTrsevAtpebKkVMQlMkhLAtwMNZ9H9CdRb2nyt0+74wErnu/NdS+4KloXqHBCYfhVoVwG0yUTaf23om+4VVBNZSy5pOvt+oLFsMFAXDULS+tiVlf0HB1a6baExG9uQAe2au20KT5a6nEaeZzIGMX+Phl7SHEM+aaYCrDkW6PtsE90zHAyEr0lqpHkoKSf03w60zEKLqRSuuwA0TI0+0EL3gR2SuuRKif5VQJtKPwdOxFAiVpVo778EjVMhKIeGEHiYC806tiqOg5OT2NAzSTh2Ztx25BV50SEB+vQc0K5kTcmlZCysJdw9fpeF7r6yZHYAvFCzKk6or9CRQGNVy9HWABfojLJcGnMZnry2l9DBQFNgXXtgcg5ox+RFhwxo86lNoTkrPqdbCQO197uAHt9pPdcLTCiZkgTA6yOBLpT3g/ZU0ik1MI7CqGKKJKP1Po7jgXZBxWGPzwzQzonJ5WCBdinQ1lNuO6qDZJ/LwLTjMS6QXwW0IyuVnSyxpP7kXM+6hQ9QHJWy4yg4lbjupmgwZ3PZ1Az32Hxok3cvU8T50DfI+xhEBwXammpmHeOZwAq9vGGlrgkah/UvYMNU6l8E9PCxip1p++1geT6jZasZBYepjlIhOKaqMXLh1WPRSsLh7q39Eg4FGhA3eS7MueQkkCw05dhPB59EiL8OaD5zY7qe2iP0bnKbBi19WoFr/U4LPaah8K5ofGd2WNwkbd7TER7k6BA6jIE7Ce6rBlHW5LeIevLuMVf55fw0oMUaEcFCw0DIkHs60T/mwznGKqA9Rlr2yRqDWXaAk8PlE6fMXwt0/1Fw4e9uoBppv4/Q3zCLrk0eJ9l8L6Q0OwboSNFDLJdNOTojkPrfnaW7up3EmyTHlD1qWgqgedEB/G52H2+01gE9mmhaaegPF5Qt2/b5Y8Db/qWbwunazQT3rZGXcQLI/XtWhFcavD/OYT7fAHIo8JaU4yJWGa3/Do6uKbTY/H4QxxCBZpwibPpn35jJ4uIi80ALQtiw/FYt00wS1t57fRaH/0vddnS/EEsdc2l1yZsiiwVRIqbdxVEd7riyIla04iAhQP62gB51nYPOS91+csM4iaO9HLSi0HLZZA4J0NAk+0w6tTzQJwDtrC3B4spp+rNjgpW/DOjT8E5DYH6TOC+LKAv7WHIQSlwZisGFR62CV/FXSWk5YvXKhkZxRwM938vRlgLtcMALPHqKihW2sFBRJOtx+dLSqPwvA7r/KG9AibK1TV2wLlwMSR+9GiYDsFsXbjeaxSHnLjd/CtCy2LbHmGCbdz37jJkUkJsKAaRAMyZ6vo2BNxuYH8q1zN/TaAaYaEuZ0FFMCRRYFZM+eMFbRH1DYWyoixOyTT67N2honmjLYcqmBKABwYPosFizrgKaezVFo5kpW8T0xeSo35Ztx3zSjSL4PIS3C6btc/VWnqGrO/uaXCB3rBisYmxpx/Y60G7n1nUtf67RDA3AdfFv07O6p7gdkk73D3fqZkR+MxzQHSzstJOzSGanPfy5B9rlXtsEuao0WwMmILk22wqMzU4iXcpGa28P5/lrLLTSRMfjdgwFOD6f1c33j1oXNDdoYMZIZ8bKhkl7AQ0PNP8Hkt7v+7ZjwsdNocO544yyYHi675jzvUmZH7nmp32FQXcI3za5l5zKD/q/miemYuZXLUFF877gIYEClayv431EX5DCTx3jWQO95Zt4w+BNdvDr5ivDNGU/qgyV6gwUvX1Xv8QvNNEkRb73/+Iy5R/zLtVxnwutzxrpaEue3duAfn0e5tanSx6tPAXT/C3NzdeY6HymhomY5ZrEkZPrlVXa7yE6VqSKROlgpAMU8jvWbQ2N9WjkD1qDia6lUjQOUBdaiTMUBNz4NHQ5nmd1BcFgpK8hrFYptro4NNAfBnRvoi+yepE0JBGLtMSKIq0jV7ky4yOiiYH9ZPKNHec10B9loftAVCTJ3qxSEtdGqzM8d17RiqqWO2fHmycMtAb6w0y0I8mfD5lkY2Xvi4NWFa5Mm67QOcwQPO2tGxsN9IcR7YnRFWL5qmIxkQ4fJqTzlZUDQRIFeLLS96eiWhroDxMdplAgWHQbwTWFUuW3yY3BJjfd/jUFLrvNnicN9KeZ6O77hAXg8fos5+wA/90lXPvqZ0xOtOlrEPpwz/YorQb640y0u6IX6ayRbo7MFt3casnbzqAG+jP3hUb4JEj1rul38bMlMBGsjdZAa9FhJOdnV7RbbkfydJFiLzjspwbAa6A/TnRYqyIZR28Oq+L5tgjPCg4N9AeLjhdaIeHmW3HuY97WU7k17bsniZMmA7TdJ1pqoH+16HipWx2+viQ8kuiVFw/3KKwAQOv1GZ6O15p7oejp7WH856UeTH3jsKdJHJsMAaB/fyalFh2vuMwmj0f+hJmuylebe+TPCw5toT+VaFvaQ27z+vvYxnR6y15ukFfsU5qsgf4soj2+SdGz6ytrVmqPS5nt0O4x26kyWQP9iTI62YGw4IxwdLsoLXV6bx77tBHrPdA7YKiB/jATbe46aSI44zBiu+QNXcaSvHyE+LxT59K+6sraYQ+ngf5MGV2ed10Ih3UWDSurMd65p3RsbOyUpIH+x7zR6vGFT5rrYe3fqvS2X68qDfSHbgyNx/nXrHLHVlUa6E/dGL7uvHvXKqbm9hpovaREWy+lkr55RbTZvAZaL7mroyM6DX8Pz+5eQWoN9EcS3TdvTfG7qER1Vj/n+HjADpsaaL1U3+pLNjpcfTWgovMip9ETr/KH9vTWQOt1ENEBmSa/elNJysubzpH850m9sWtDRQ30ZxO9Pd8f9VkcoG0NCkNOT+BwDK2guO+/kT1T/7U/zxroTyfayDYGQnAcxzmMnmf3lm6juk6T4frWvEY/EgUZ996ql9trC4r9edZAfz7RG6UtwmToNg01tqA2IX6kk3xpzWoZhteh2iu4DbOVw80WujmAZw305/s6+AFqK00npvgG3WD5wQDXhvEI+llWXb/T8DFNc9lUWTB0Pt27iFUD/Q8QnW/1qMW0Oe+FoI3a/8VD7DEeklNJ19tOhaDR/7ZJcQwt9dy9a1jJuB0yyEQD/ZFEDzHDyzaHNElOvk6FfunfEfKs08xj0WLFjrhIUrxBrdfpMTzr9elEu084OzLQDaEiHBPTm/Sx9BZoY7TQFyZhLmkKvM290QqDA3g2dW3sRxPtbW82Bx0WZVf/goJstMxJ5wDpfkET+nAiDIxd3g7ulY+k179E9DRJdIOQToDTjtSSJDgI0/b/J/N9D8nEIVBEEBZRU81Pl5N3pLY1z3o9Q/QwZjdZKzsw4+sjxje9gQuikwt5xboDW/mMrusaN/1Jp1HUmme9XnB2rJQdQcRMNAz66W+gAibsHW6CYg6KFbVfY+devR3U63Uhva7N7Q2WjaMyJeaYuRqibhaRJBspWezbVFejfNY86/U80aPsWBM2JC25mgAIjqwfJ3ilEZEY9X0d2ZANCpoFoMcGp5aWz3q9KKRH2bFspENQvvWVkmQQ1PfpysaoS+cCCSuxzKtQS44s0XJDr71lh3FFyyWriKqPG3V2jNAWAQkdkvDLnbXQhWpTiMcpn1pu6LWP7LBWddhPaNwbVYMRRnSnOAYIO3x78qdWYLFCcYwTAlzt3dBrJ9kxGel4Lu8fo6AGrgpM/R3hUHWLqf0Ohx+DZnCBXI3ka0FtGL6WG3rtZ6RHJW3MzHyLmq7taNZnhPJA4+G/XxPu1ZCX9KfVIGFs3GcEehgb2jzrdYiR9qex8lIpjcKoSaYgClHOXbpzJzku5yGXo0vuQKQesA91/zWMNEmNtFgQz5Z90jzrtbeRdseGi9evma6j4TWPpqjgkCyajC6NfErkv0xl5XlaJXMtoungFs/UOOt1xOZwQnqu635wHv9wJSFzhMLL5HQmgcMYnxGOQQ4fQjN9SMObQdWGVs96HaI7Jn8Hqa5anE9ByDeMe0aLDskEihbr26JLu84nnLXa0OtAI236E9JxhtSJ+V91VLBtzXF0La/Z10JKCIouxiSetdrQ62ik6TC24oAOS2FZQZy12tDraN0BrLSRP3btYI6j2KBiw9RqQ6/3IE21tJHm2U5M40ecapz1+hakqceDbPTyP2gH2wzmsXjOSYsNvd6INPFLA+XRbhGL+mmoUXa9gENZvjm8hF56vRNpE5rp1lC3UG8bbxUECNdXaJoNy3O01tDr25QHx7SRxk1UI3Re4JoMEEI4K/ILO/XNs82Txlmv7zTTJ9N3+bmaSVySGW5orgle/SiauOKeZI00a5z1+l4z3dppz5LNi62SOG/Ka1GQKYVFcS2bPE4q2YzZXmlomvX6KXb65MihXrFa0+ycNM16/SimO/vaQu1uotpyfds06RH00uuHGWpCtb8Ca8v1fMcxT9o06/WjDfWApum0XLdguxaDtmW5Lci+7ZisbddLry3r/wHfbSG18O+4cgAAAABJRU5ErkJggg==")}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <div class="brandwrap">
+      <button class="tbtn" id="backBtn" title="Önceki adım" onclick="goBack()">←</button>
+      <div class="aeflogo" role="img" aria-label="Marmara Üniversitesi — Atatürk Eğitim Fakültesi" style="height:28px;width:84px"></div>
+      <span class="brand">01 · Prompttan Ekrana</span>
+    </div>
+    <nav class="pills" id="pills"></nav>
+    <div class="timer">
+      <span class="clock" id="clock">—</span>
+      <button class="tbtn" id="tStart" title="Başlat / Duraklat">▶</button>
+      <button class="tbtn" id="tReset" title="Sayacı sıfırla">↺</button>
+      <button class="tbtn" id="themeToggle" title="Temayı değiştir">◐</button>
+      <button class="tbtn" id="resetAll" title="Tümünü sıfırla">⌫</button>
+    </div>
+  </div>
+</header>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<main class="wrap">
+
+  <!-- KAPAK -->
+  <section class="screen show" id="kapak">
+    <div class="hero-card">
+      <div class="aeflogo" role="img" aria-label="Marmara Üniversitesi — Atatürk Eğitim Fakültesi" style="height:74px;width:222px;margin:0 0 10px"></div>
+      <p class="hero-badge">1. Oturum · Prompttan Ekrana</p>
+      <p class="kicker">Bilfen Çamlıca Okulları · 25 Ağustos 2026</p>
+      <h1 class="long">Prompttan Ekrana:<span class="sub">Yabancı Dil Öğretiminde Yapay Zeka Destekli Mikro Video Üretimi ve İnsan Denetiminde Konuşma Görevi Tasarımı</span></h1>
+      <p class="lead">Öğrencinin yalnızca izlemekle kalmayıp karaktere sözlü cevap verdiği, 30–60 saniyelik bir mikro video tasarlayın.</p>
+      <div class="stat-grid" aria-label="Atölye bilgileri">
+        <div><strong>45</strong><span>dakika</span></div>
+        <div><strong>3</strong><span>takım · 5 katılımcı</span></div>
+        <div><strong>6</strong><span>adım</span></div>
+      </div>
+      <div class="cover-meta">
+        <span class="meta" lang="en">Google AI Studio</span>
+        <span class="meta">HeyGen</span>
+        <span class="meta">İnsan denetimi</span>
+      </div>
+    </div>
+    <p>Bu oturumda HeyGen’in bütün özelliklerini öğrenmeyeceğiz. Yapay zekadan bir materyal <em>istemek</em> ile onun davranışını <em>yönlendirmek</em> arasındaki farkı, tek bir ürün üzerinden çalışacağız: kısa bir video ve onu konuşma görevine dönüştüren bir sınıf etkinliği.</p>
+    <div class="callout">Yapay zeka metni önerir. Düzeyi, doğallığı ve kültürel uygunluğu öğretmen onaylar. Sınıfa giren şey, onaylanmış olandır.</div>
+    <p class="sig">Dr. Öğr. Üyesi Naci Serhat Başkan — Marmara Üniversitesi, Atatürk Eğitim Fakültesi</p>
+    <div class="qrcard slim">
+      <img class="qr" alt="Naci Serhat Başkan akademik profil karekodu" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASgAAAEoAQMAAADRyf5aAAAABlBMVEUWNF////+3mX/pAAABfklEQVR42u2ay27DMAwEif7/P7OoxbcVxShyyzhAAsc6DcjlamXRJ5ewilX/XSXr+vstN/WJ/siT6xtWiYO98Oi6v/4RySfwary8oKyk1AotnsDrFS+rLKs6eJ14RSe6ksHrqF+LjwErIwNeg1cZiePDfNzwSmuRSp+ldl3wqryilGJIqqQpox9v/RgTUcKDubVAv7b65bTchK1xGUYfXqO+vA+9wqSYfHht9L7thUzs3eLDa/rVdFrWjr054dXnYziJFC839wsevLreZ5GZcgW09S+8hn7VAEydYQwBeHVeUqpqF/LAa/h703kNrS+6j97f84kae5VKc3Dwus3H3BhJiVYVXlte0s89ahpGP+78hHOKXVBLXeF178c0D1Zp9YgIXkPvR1iRzgJe+/12iQ01XZh1Jrxm/pXmNLKv5Aev2Y9+1ihjA0k+sc9zOp3wFejXiVdarxJPs3881Jd/RXiv5PcH/VLJF3M4f3w7H1O++tYbXnv/xZuDrPr4ql9G0CkKFjDkHgAAAABJRU5ErkJggg==">
+      <div class="qrtext">
+        <b>Akademik profil</b>
+        <span>Dr. Öğr. Üyesi Naci Serhat Başkan — Marmara Üniversitesi, Atatürk Eğitim Fakültesi. Karekodu telefonunuzun kamerasıyla okutabilirsiniz.</span>
+        <a href="https://avesis.marmara.edu.tr/serhat.baskan" target="_blank" rel="noopener">avesis.marmara.edu.tr/serhat.baskan</a>
+      </div>
+    </div>
+    <div class="nav">
+      <span></span>
+      <button class="btn" onclick="nextStep('kurulum')">Atölyeyi başlat →</button>
+    </div>
+  </section>
+
+  <!-- KURULUM -->
+  <section class="screen" id="kurulum" data-dur="240">
+    <span class="stepnum">00 — Kurulum</span>
+    <h2>Takımınız</h2>
+    <p><span class="meta">4 dk</span></p>
+    <p>Bugün beş katılımcı, iki kişilik takımlar halinde çalışıyor: <strong>2 + 2 + 1</strong>. Tek kalan katılımcı ya üçüncü takımı eğitmenle birlikte yürütür ya da bir takıma üçüncü kişi olarak katılır. Takımınızı seçin. Seçtiğiniz senaryo bütün atölye boyunca sizinle kalacak.</p>
+    <div class="callout small"><strong>Senaryolar neden böyle:</strong> Üçü de öğrencinin gerçekten bir tarafı seçmesini ve seçimini savunmasını gerektiren ikilemler. Hava durumu ya da hafta sonu planı gibi risksiz konularda öğrenci iki cümlede bitirir, ortaya değerlendirilecek dil çıkmaz. İkilem varsa gerekçe de vardır.</div>
+    <div class="ggrid" id="ggrid"></div>
+
+    <h3>Görev paylaşımı</h3>
+    <p>İki kişilik takımda görev ikiye bölünür. Üçüncü kişi varsa üçüncü rolü de ekleyin. İki kişiyseniz o işi <strong>denetçi</strong> üstlenir.</p>
+    <div class="roles">
+      <div class="role"><b>1 · Sürücü</b><p>Klavyeyi kullanır: alanları doldurur, promptu kopyalar, Google AI Studio’yu ve HeyGen’i çalıştırır.</p></div>
+      <div class="role"><b>2 · Denetçi</b><p>Ekrana değil içeriğe bakar: düzey, doğallık, kültürel uygunluk ve son karar. Onay vermeden hiçbir metin videoya gitmez.</p></div>
+      <div class="role opt"><b>3 · Sözcü</b><p>Notları tutar, bilanço ekranını doldurur ve takımı temsilen iki cümlelik sunumu yapar.<span class="opt-tag">Üç kişilik takımda</span></p></div>
+    </div>
+
+    <h3>Başlamadan önce</h3>
+    <div id="hazirlik"></div>
+
+    <div class="callout small blue"><strong>HeyGen ücretsiz plan:</strong> Her takım kendi hesabıyla girsin. Ücretsiz planda ayda 3 video hakkı vardır, video en fazla 1 dakika olabilir ve çıktıda HeyGen filigranı kalır. Bu yüzden metni onaylamadan videoya göndermeyin: üç haktan birini deneme çıktısına harcamayın.</div>
+
+    <div class="validation-note" id="note_kurulum">Devam etmek için önce bir takım seçin ve dört hazırlık maddesini işaretleyin.</div>
+    <div class="nav">
+      <button class="btn ghost" onclick="go('kapak')">← Geri</button>
+      <button class="btn" onclick="nextStep('t1')">1. adım →</button>
+    </div>
+  </section>
+
+  <!-- T1 -->
+  <section class="screen" id="t1" data-dur="300">
+    <span class="stepnum">01 — Adım</span>
+    <h2>İletişim durumunu netleştirin</h2>
+    <p><span class="meta">5 dk</span></p>
+    <p>Karakter bilgi aktarmasın. Öğrencinin karar vermesini, soru sormasını veya çözüm önermesini gerektiren bir durum kurun. Aşağıdaki alanlar takımınızın senaryosuna göre dolduruldu. Kendi sınıfınıza uyacak biçimde değiştirin.</p>
+
+    <label class="fld">CEFR düzeyi</label>
+    <div class="chips" id="cecrl"></div>
+
+    <div class="fgrid">
+      <div>
+        <label class="fld" for="f_dil">Hedef dil</label>
+        <input class="t" id="f_dil" value="İngilizce">
+      </div>
+      <div>
+        <label class="fld" for="f_grup">Öğrenci grubu</label>
+        <select class="t" id="f_grup">
+          <option>İlkokul</option>
+          <option selected>Ortaokul</option>
+          <option>Lise</option>
+          <option>Yetişkin</option>
+        </select>
+      </div>
+      <div>
+        <label class="fld" for="f_sure">Video süresi</label>
+        <select class="t" id="f_sure">
+          <option>30 saniye</option>
+          <option selected>45 saniye</option>
+          <option>60 saniye</option>
+        </select>
+      </div>
+      <div>
+        <label class="fld" for="f_karakter">Konuşan karakterin rolü</label>
+        <input class="t" id="f_karakter" placeholder="ör. değişim öğrencisi">
+      </div>
+    </div>
+
+    <label class="fld" for="f_islev">Hedef dil işlevi</label>
+    <input class="t" id="f_islev" placeholder="ör. öneri verme ve gerekçelendirme">
+
+    <label class="fld" for="f_durum">İletişim durumu ve öğrencinin çözeceği problem</label>
+    <textarea class="t" id="f_durum" style="min-height:88px" placeholder="Karakterin içinde bulunduğu durumu ve öğrencinin ne yapması gerektiğini yazın."></textarea>
+
+    <div class="callout small"><strong>Hızlı sınama:</strong> Yazdığınız durumu okuyan bir öğrenci “Şimdi benden ne isteniyor?” sorusuna tek cümleyle cevap verebiliyor mu? Veremiyorsa problem henüz yeterince somut değildir.</div>
+
+    <div class="validation-note" id="note_t1">Devam etmek için düzeyi seçin ve dört alanı da doldurun.</div>
+    <div class="nav">
+      <button class="btn ghost" onclick="go('kurulum')">← Geri</button>
+      <button class="btn" onclick="nextStep('t2')">2. adım →</button>
+    </div>
+  </section>
+
+  <!-- T2 -->
+  <section class="screen" id="t2" data-dur="420">
+    <span class="stepnum">02 — Adım</span>
+    <h2>Promptu üretin ve ilk metni alın</h2>
+    <p><span class="meta">7 dk</span></p>
+    <p>Takımınızın iki kuralı aşağıda hazır duruyor. Senaryonuza göre düzenleyebilirsiniz. Sonra promptu üretip Google AI Studio’ya yapıştırın.</p>
+
+    <p class="tag" id="temaEtiketi">—</p>
+    <label class="fld" for="f_k1">Takım kuralı — 1</label>
+    <textarea class="t" id="f_k1"></textarea>
+    <label class="fld" for="f_k2">Takım kuralı — 2</label>
+    <textarea class="t" id="f_k2"></textarea>
+
+    <div class="btnrow"><button class="btn" onclick="buildPrompt()">Promptu üret ↓</button><a class="btn ghost" href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio’yu aç ↗</a></div>
+    <div class="panel">
+      <div class="lab">Video metni promptu · Google AI Studio’ya yapıştırın</div>
+      <button class="copy" data-copy="promptOut">Kopyala</button>
+      <pre id="promptOut">Yukarıdaki alanları doldurup “Promptu üret” düğmesine basın.</pre>
+    </div>
+
+    <h3>İlk çıktıyı eleştirel okuyun</h3>
+    <p>Yapay zekanın ilk metnini olduğu gibi kullanmayın. Tartışmaya açık konularda modeller sık sık ikilemi yumuşatır, karakteri fazla öğüt verir hale getirir veya doğru cevabı baştan söyler. Düzeltilmesi gereken iki noktayı yazın. Bu notlar bilançonuza girecek.</p>
+    <label class="fld" for="f_duzeltme1">Düzeltilmesi gereken nokta — 1</label>
+    <textarea class="t" id="f_duzeltme1" placeholder="ör. Karakter, öğrencinin vereceği öneriyi kendisi söylüyor."></textarea>
+    <label class="fld" for="f_duzeltme2">Düzeltilmesi gereken nokta — 2</label>
+    <textarea class="t" id="f_duzeltme2" placeholder="ör. İki yapı A2 düzeyinin üstünde, sadeleştirilmeli."></textarea>
+
+    <div class="validation-note" id="note_t2">Devam etmek için iki takım kuralını doldurun, promptu üretin ve iki düzeltme notunu yazın.</div>
+    <div class="nav">
+      <button class="btn ghost" onclick="go('t1')">← Geri</button>
+      <button class="btn" onclick="nextStep('t3')">3. adım →</button>
+    </div>
+  </section>
+
+  <!-- T3 -->
+  <section class="screen" id="t3" data-dur="360">
+    <span class="stepnum">03 — Adım</span>
+    <h2>İnsan denetimi ve karar</h2>
+    <p><span class="meta">6 dk</span></p>
+    <p>Denetçi rolündeki kişi metni tek tek kontrol eder. Yalnızca gerçekten baktığınız maddeyi işaretleyin.</p>
+    <div id="denetim"></div>
+
+    <h3>Kararınız</h3>
+    <div class="decision">
+      <button class="stamp onayla" data-dec="Onayla" onclick="setDec(this)">Onayla</button>
+      <button class="stamp duzelt" data-dec="Düzelt" onclick="setDec(this)">Düzelt</button>
+      <button class="stamp reddet" data-dec="Reddet" onclick="setDec(this)">Reddet</button>
+    </div>
+    <label class="fld" for="f_gerekce">Kararımız şu, çünkü…</label>
+    <textarea class="t" id="f_gerekce"></textarea>
+    <div class="callout">Düzeltmek başarısızlık değildir. Düzeltmek, yapay zekayı sorumlu biçimde kullanmaktır.</div>
+
+    <div class="validation-note" id="note_t3">Devam etmek için yedi maddeyi de kontrol edin, bir karar seçin ve gerekçesini yazın.</div>
+    <div class="nav">
+      <button class="btn ghost" onclick="go('t2')">← Geri</button>
+      <button class="btn" onclick="nextStep('t4')">4. adım →</button>
+    </div>
+  </section>
+
+  <!-- T4 -->
+  <section class="screen" id="t4" data-dur="540">
+    <span class="stepnum">04 — Adım</span>
+    <h2>HeyGen’de videoyu tek seferde üretin</h2>
+    <p><span class="meta">9 dk</span></p>
+    <p>Arayüzdeki düğme adları hesap sürümüne göre değişebilir. Hedef aynı kalır: tek karakter, kısa metin, anlaşılır ses.</p>
+
+    <h3>Onaylanan video metni</h3>
+    <p>Denetçinin onayladığı metni buraya yapıştırın. Bu alanda yalnızca HeyGen’e girecek hedef dil metni bulunur. Öğretmen kontrol notunu eklemeyin. Aşağıdaki düğmeyle metni <strong>.txt</strong> olarak indirebilir, doğrudan HeyGen’e yapıştırabilir veya dosya olarak yükleyebilirsiniz.</p>
+    <label class="fld" for="f_metin">HeyGen’e gidecek onaylanmış metin</label>
+    <textarea class="t" id="f_metin" style="min-height:150px" placeholder="Google AI Studio’dan aldığınız ve onayladığınız hedef dil metnini buraya yapıştırın."></textarea>
+    <p class="tag" id="metinSayac" style="margin-top:8px;text-transform:none">Henüz metin yok.</p>
+    <div class="btnrow"><button class="btn" onclick="downloadScript()">Metni indir (.txt)</button><button class="btn ghost" onclick="copyScript(this)">Metni kopyala</button></div>
+
+    <h3>Üretim adımları</h3>
+    <ol class="howto">
+      <li>Yeni video oluşturun. Tek avatar ve sade bir arka plan seçin.</li>
+      <li>Yalnızca onayladığınız hedef dil metnini yapıştırın. Öğretmen kontrol notunu eklemeyin.</li>
+      <li>Hedef dile uygun sesi seçin, konuşma hızını doğal bırakın.</li>
+      <li>Ön izlemeyi baştan sona dinleyin: özel adlar, vurgu, son soru ve gerçek süre.</li>
+      <li>Videoyu üretin. Render sürerken beklemeyin, 5. adıma geçin.</li>
+    </ol>
+    <div class="callout small"><strong>Render süresi:</strong> HeyGen kendi belgelerinde bir dakikalık avatar videosu için yaklaşık 10 dakika işlem süresi bildiriyor. Yoğun saatlerde kuyruk çok daha uzun sürebilir. Videonun bu oturumda bitmemesi beklenen bir durumdur. Beklemeyin: ön izlemeyi ürün olarak kabul edin, tasarımı tamamlayın, bağlantıyı sonra ekleyin.</div>
+    <div class="btnrow"><a class="btn" href="https://app.heygen.com/" target="_blank" rel="noopener">HeyGen’i aç ↗</a></div>
+
+    <h3>Üretim kontrolü</h3>
+    <div id="uretim"></div>
+
+    <label class="fld" for="f_video">Video bağlantısı veya dosya adı</label>
+    <input class="t" id="f_video" placeholder="ör. HeyGen paylaşım bağlantısı. Render bitmediyse bu alanı boş bırakıp ön izlemeyle devam edebilirsiniz.">
+
+    <div class="validation-note" id="note_t4">Devam etmek için onaylanan metni yapıştırın ve üç üretim maddesini de işaretleyin.</div>
+    <div class="nav">
+      <button class="btn ghost" onclick="go('t3')">← Geri</button>
+      <button class="btn" onclick="nextStep('t5')">5. adım →</button>
+    </div>
+  </section>
+
+  <!-- T5 -->
+  <section class="screen" id="t5" data-dur="360">
+    <span class="stepnum">05 — Adım</span>
+    <h2>Videoyu üç aşamalı sınıf görevine dönüştürün</h2>
+    <p><span class="meta">6 dk</span></p>
+    <p>Her kutuya öğrencinin yapacağı <em>tek</em> ve gözlenebilir bir eylem yazın. “Anlasın”, “fark etsin” gibi ifadeler gözlenebilir değildir.</p>
+    <label class="fld" for="f_once">İzlemeden önce</label>
+    <textarea class="t" id="f_once" placeholder="ör. Karakterin hangi konuda yardıma ihtiyacı olabileceğini iki kelimeyle tahmin et."></textarea>
+    <label class="fld" for="f_sirasinda">İzlerken</label>
+    <textarea class="t" id="f_sirasinda" placeholder="ör. İki seçeneği ve bir kısıtı not et."></textarea>
+    <label class="fld" for="f_sonra">İzledikten sonra</label>
+    <textarea class="t" id="f_sonra" placeholder="ör. Karaktere 45 saniye cevap ver: bir öneri sun ve kısa bir gerekçe ekle."></textarea>
+    <label class="fld" for="f_kanit">Toplanacak öğrenme kanıtı</label>
+    <textarea class="t" id="f_kanit" placeholder="ör. Öğrencinin öneri yapısını doğru kullanması ve seçimini gerekçelendirmesi."></textarea>
+
+    <div class="validation-note" id="note_t5">Devam etmek için dört alanı da doldurun.</div>
+    <div class="nav">
+      <button class="btn ghost" onclick="go('t4')">← Geri</button>
+      <button class="btn" onclick="nextStep('t6')">6. adım →</button>
+    </div>
+  </section>
+
+  <!-- T6 -->
+  <section class="screen" id="t6" data-dur="300">
+    <span class="stepnum">06 — Adım</span>
+    <h2>Akran testi ve teslim kontrolü</h2>
+    <p><span class="meta">5 dk</span></p>
+    <p>Ürününüzü 90 saniyede başka bir takıma test ettirin. Açıklama yapmayın: yalnızca videoyu ve yönergeyi gösterin, nerede tereddüt ettiklerini izleyin.</p>
+    <label class="fld" for="f_akran">Geri bildirim</label>
+    <textarea class="t" id="f_akran" placeholder="ör. Son soru açık ama öğrencinin kaç öneri vermesi gerektiği belirsiz."></textarea>
+    <label class="fld" for="f_revizyon">Yapacağımız tek düzeltme</label>
+    <textarea class="t" id="f_revizyon" placeholder="ör. Son cümlede iki öneri ve bir gerekçe istediğimizi açıkça söyleyeceğiz."></textarea>
+
+    <h3>Teslim kontrolü</h3>
+    <div id="teslim"></div>
+
+    <div class="validation-note" id="note_t6">Devam etmek için iki alanı doldurun ve dört teslim maddesini işaretleyin.</div>
+    <div class="nav">
+      <button class="btn ghost" onclick="go('t5')">← Geri</button>
+      <button class="btn" onclick="nextStep('bilanco')">Bilanço →</button>
+    </div>
+  </section>
+
+  <!-- BILANCO -->
+  <section class="screen" id="bilanco" data-dur="120">
+    <span class="stepnum">07 — Ortak değerlendirme</span>
+    <h2>Takımınızın bilançosu</h2>
+    <p><span class="meta">2 dk</span> — sözcü, aşağıdaki bilançoyu iki cümleyle özetler.</p>
+    <div class="report" id="reportBox"></div>
+    <div class="btnrow">
+      <button class="btn" onclick="copyReport(this)">Bilançoyu kopyala</button>
+      <button class="btn ghost" onclick="window.print()">Yazdır / PDF</button>
+      <button class="btn ghost" onclick="downloadNotes()">Notları indir (.txt)</button>
+    </div>
+    <hr class="rule-line">
+    <div class="qrcard">
+      <img class="qr" alt="Naci Serhat Başkan akademik profil karekodu" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASgAAAEoAQMAAADRyf5aAAAABlBMVEUWNF////+3mX/pAAABfklEQVR42u2ay27DMAwEif7/P7OoxbcVxShyyzhAAsc6DcjlamXRJ5ewilX/XSXr+vstN/WJ/siT6xtWiYO98Oi6v/4RySfwary8oKyk1AotnsDrFS+rLKs6eJ14RSe6ksHrqF+LjwErIwNeg1cZiePDfNzwSmuRSp+ldl3wqryilGJIqqQpox9v/RgTUcKDubVAv7b65bTchK1xGUYfXqO+vA+9wqSYfHht9L7thUzs3eLDa/rVdFrWjr054dXnYziJFC839wsevLreZ5GZcgW09S+8hn7VAEydYQwBeHVeUqpqF/LAa/h703kNrS+6j97f84kae5VKc3Dwus3H3BhJiVYVXlte0s89ahpGP+78hHOKXVBLXeF178c0D1Zp9YgIXkPvR1iRzgJe+/12iQ01XZh1Jrxm/pXmNLKv5Aev2Y9+1ihjA0k+sc9zOp3wFejXiVdarxJPs3881Jd/RXiv5PcH/VLJF3M4f3w7H1O++tYbXnv/xZuDrPr4ql9G0CkKFjDkHgAAAABJRU5ErkJggg==">
+      <div class="qrtext">
+        <b>Dr. Öğr. Üyesi Naci Serhat Başkan</b>
+        <span>Marmara Üniversitesi, Atatürk Eğitim Fakültesi</span>
+        <span>Atölye künyesi ve iletişim. Bu blok yazdırılan sayfada da yer alır.</span>
+        <a href="https://avesis.marmara.edu.tr/serhat.baskan" target="_blank" rel="noopener">avesis.marmara.edu.tr/serhat.baskan</a>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn ghost" onclick="go('t6')">← Geri</button>
+      <button class="btn" onclick="nextStep('kapanis')">Kapanış →</button>
+    </div>
+  </section>
+
+  <!-- KAPANIS -->
+  <section class="screen" id="kapanis" data-dur="60">
+    <span class="stepnum">08 — Kapanış</span>
+    <h2>Bitirmeden önce</h2>
+    <p><span class="meta">1 dk</span></p>
+    <div class="callout" style="font-size:24px">Yapay zeka size <em>düşünmenizde</em> yardım etti mi, yoksa sizin <em>yerinize</em> mi düşündü?</div>
+    <p>Amaç yalnızca sınıfta yapay zeka kullanmak değil.</p>
+    <p style="font-family:var(--display);font-size:23px;font-weight:600;max-width:60ch">Amaç, sorumlu, kapsayıcı ve insan kararını merkezde tutan bir öğrenme tasarımı yapmak.</p>
+    <hr class="rule-line">
+    <p>İkinci oturumda aynı ilkeyi ölçmeye taşıyoruz: yapay zeka bir sözlü yanıtı kanıta dönüştürür, notu öğretmen verir.</p>
+    <p class="tag">Atölye künyesi</p>
+    <p class="cite">Başkan, N. S. (2026, 25 Ağustos). <em>Prompttan ekrana: Yabancı dil öğretiminde yapay zeka destekli mikro video üretimi ve insan denetiminde konuşma görevi tasarımı</em> [Uygulama atölyesi]. Bilfen Çamlıca Okulları, İstanbul.</p>
+    <h3>Atölyeden sonra</h3>
+    <p>Atölyenin dayandığı çalışmalara, yayınlara ve iletişim bilgilerine akademik profilden ulaşabilirsiniz.</p>
+    <div class="qrcard">
+      <img class="qr" alt="Naci Serhat Başkan akademik profil karekodu" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASgAAAEoAQMAAADRyf5aAAAABlBMVEUWNF////+3mX/pAAABfklEQVR42u2ay27DMAwEif7/P7OoxbcVxShyyzhAAsc6DcjlamXRJ5ewilX/XSXr+vstN/WJ/siT6xtWiYO98Oi6v/4RySfwary8oKyk1AotnsDrFS+rLKs6eJ14RSe6ksHrqF+LjwErIwNeg1cZiePDfNzwSmuRSp+ldl3wqryilGJIqqQpox9v/RgTUcKDubVAv7b65bTchK1xGUYfXqO+vA+9wqSYfHht9L7thUzs3eLDa/rVdFrWjr054dXnYziJFC839wsevLreZ5GZcgW09S+8hn7VAEydYQwBeHVeUqpqF/LAa/h703kNrS+6j97f84kae5VKc3Dwus3H3BhJiVYVXlte0s89ahpGP+78hHOKXVBLXeF178c0D1Zp9YgIXkPvR1iRzgJe+/12iQ01XZh1Jrxm/pXmNLKv5Aev2Y9+1ihjA0k+sc9zOp3wFejXiVdarxJPs3881Jd/RXiv5PcH/VLJF3M4f3w7H1O++tYbXnv/xZuDrPr4ql9G0CkKFjDkHgAAAABJRU5ErkJggg==">
+      <div class="qrtext">
+        <b>Dr. Öğr. Üyesi Naci Serhat Başkan</b>
+        <span>Marmara Üniversitesi, Atatürk Eğitim Fakültesi</span>
+        <span>Karekodu telefonunuzun kamerasıyla okutun ya da adrese doğrudan gidin.</span>
+        <a href="https://avesis.marmara.edu.tr/serhat.baskan" target="_blank" rel="noopener">avesis.marmara.edu.tr/serhat.baskan</a>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn ghost" onclick="resetAll()">↺ Baştan başla</button>
+      <a class="btn" href="02-sesten-kanita.html">2. atölye: Sesten Kanıta →</a>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* ---------- VERİ ---------- */
+const TAKIMLAR = [
+  {
+    ad:"Ödevi yapay zeka yazdı",
+    ozet:"Ödevinin büyük bölümünü yapay zekaya yazdıran ve şimdi ne yapacağını bilmeyen bir karakter.",
+    karakter:"ödevini yapay zekaya yazdırmış bir öğrenci",
+    islev:"tavsiye verme, seçeneklerin bedelini tartma ve gerekçelendirme",
+    durum:"Karakter, yarın teslim edeceği ödevin büyük bölümünü yapay zekaya yazdırdı. Metni okuyunca cümlelerin kendisine ait olmadığını fark etti. Öğretmenine söylemek ile hiçbir şey söylememek arasında kalıyor ve öğrenciden ne yapması gerektiğini gerekçesiyle söylemesini istiyor.",
+    kurallar:[
+      "Karakter kendi kararını açıklamasın ve öğrenciyi bir seçeneğe yönlendirmesin. Her iki yolun da bir bedeli olduğunu belirtsin.",
+      "Konuyu suçlama ve ceza diliyle kurma. Amaç, öğrencinin gerekçeli bir tavsiye üretmesidir."
+    ]
+  },
+  {
+    ad:"Grupta sözü dinlenmeyen",
+    ozet:"Grup ödevinde fikirleri dinlenmeyen ve iş bölümünde geride bırakılan bir karakter.",
+    karakter:"grup ödevinde sözü dinlenmeyen bir öğrenci",
+    islev:"sorunu anlatma, uygulanabilir çözüm önerme ve ikna etme",
+    durum:"Karakter, grup ödevinde fikirlerinin dinlenmediğini ve iş bölümünde en son kendisine sıra geldiğini anlatıyor. Öğretmene söylemek istemiyor, çünkü grubu zor durumda bırakmaktan çekiniyor. Öğrenciden yarın uygulayabileceği somut bir çözüm istiyor.",
+    kurallar:[
+      "Karakter kimseyi ad vererek suçlamasın, durumu davranış üzerinden anlatsın.",
+      "Öğrencinin çözümü grup içinde uygulanabilir olsun. Öğretmene söylemek tek seçenek gibi sunulmasın."
+    ]
+  },
+  {
+    ad:"Paylaşmadan önce doğrula",
+    ozet:"Sınıf grubunda hızla yayılan bir iddiayı paylaşmak üzere olan bir karakter.",
+    karakter:"sosyal medyada bir iddiayla karşılaşan bir öğrenci",
+    islev:"kaynak sorgulama, kanıt isteme ve tavsiye verme",
+    durum:"Karakter, sınıf grubunda hızla yayılan bir iddia gördü. Paylaşmak üzere, ama doğru olup olmadığından emin değil. Kaynağın kim olduğunu, ne zaman yazıldığını ve nereden geldiğini bilmiyor. Öğrenciden, paylaşmadan önce hangi adımları atması gerektiğini söylemesini istiyor.",
+    kurallar:[
+      "Gerçek bir olay, kurum, kişi veya haber adı uydurma. İddia genel kalsın.",
+      "Karakter doğrulama adımlarını kendisi sıralamasın. Bu işi öğrenciye bıraksın."
+    ]
+  }
+];
+
+const HAZIRLIK = [
+  "Takım kuruldu ve iki rol paylaşıldı.",
+  "Google AI Studio ve HeyGen hesabı açık.",
+  "Gerçek öğrenci adı, görseli veya sesi kullanılmayacak.",
+  "Son pedagojik kararı denetçi rolündeki kişi verecek."
+];
+
+const DENETIM = [
+  "Sözcükler ve yapılar seçilen CEFR düzeyine uygun.",
+  "Metin sesli okunduğunda doğal duyuluyor.",
+  "Karakterin gerçek bir iletişim ihtiyacı var.",
+  "Metin, öğrencinin vereceği cevabı onun yerine vermiyor.",
+  "Bağlam kapsayıcı, kültürel ve pragmatik açıdan uygun.",
+  "Son cümle öğrenciden açıkça sözlü bir cevap istiyor.",
+  "Konu tartışmaya açıksa metin tek bir doğru cevabı dayatmıyor."
+];
+
+const URETIM = [
+  "Tek avatar ve sade arka plan seçtik. Ön izlemede ölçtüğümüz süre 30–60 saniye aralığında.",
+  "Yalnızca onaylanan hedef dil metnini yapıştırdık.",
+  "Ön izlemeyi dinledik: özel adlar, vurgu, son soru ve süre tamam."
+];
+
+const TESLIM = [
+  "Öğrenci, ne söylemesi gerektiğini videodan anlıyor.",
+  "Görev, hedef dil işlevini görünür kılıyor.",
+  "Ürün bir derste olduğu gibi denenebilir.",
+  "Akran geri bildirimine göre tek düzeltmemizi belirledik."
+];
+
+const STEPS = ["kapak","kurulum","t1","t2","t3","t4","t5","t6","bilanco","kapanis"];
+const STEP_LABELS = {kapak:"Kapak",kurulum:"Kurulum",t1:"01",t2:"02",t3:"03",t4:"04",t5:"05",t6:"06",bilanco:"Bilanço",kapanis:"Kapanış"};
+const KEY_STATE = "bilfen01PrompttanEkranaState";
+const KEY_LOCK  = "bilfen01PrompttanEkranaMax";
+const KEY_THEME = "bilfenAtolyeTheme";
+
+const state = {takim:null, cecrl:"A2", karar:null};
+
+/* ---------- ARAYÜZÜ KUR ---------- */
+const $ = s=>document.querySelector(s);
+const $$ = s=>document.querySelectorAll(s);
+
+$("#pills").innerHTML = STEPS.map(s=>`<button class="pill" data-s="${s}" onclick="tryGo('${s}')">${STEP_LABELS[s]}</button>`).join("");
+
+$("#ggrid").innerHTML = TAKIMLAR.map((t,i)=>
+  `<button class="gcard" data-i="${i}" onclick="pickTakim(${i})">
+     <span class="gn">Takım ${i+1} · ${i===2?"1–2 kişi":"2 kişi"}</span>
+     <span class="gt">${t.ad}</span>
+     <span class="gd">${t.ozet}</span>
+   </button>`).join("");
+
+const LEVELS=["A1","A2","B1","B2","C1"];
+$("#cecrl").innerHTML = LEVELS.map(l=>`<button class="chip${l==='A2'?' sel':''}" data-l="${l}" onclick="pickLevel('${l}')">${l}</button>`).join("");
+
+function checkList(list){ return list.map(q=>`<label class="check"><input type="checkbox"><span class="box" aria-hidden="true"></span><span>${q}</span></label>`).join(""); }
+$("#hazirlik").innerHTML = checkList(HAZIRLIK);
+$("#denetim").innerHTML  = checkList(DENETIM);
+$("#uretim").innerHTML   = checkList(URETIM);
+$("#teslim").innerHTML   = checkList(TESLIM);
+
+/* ---------- MANTIK ---------- */
+function otoAlanlar(i){
+  const t = TAKIMLAR[i];
+  return [["f_karakter",t.karakter],["f_islev",t.islev],["f_durum",t.durum],["f_k1",t.kurallar[0]],["f_k2",t.kurallar[1]]];
+}
+function varsayilanMi(id, deger){
+  if(!deger) return true;
+  return TAKIMLAR.some((t,j)=> otoAlanlar(j).some(([oid,ov])=> oid===id && ov===deger));
+}
+function takimIsaretle(i){
+  $$(".gcard").forEach(c=>c.classList.toggle("sel", +c.dataset.i===i));
+  $("#temaEtiketi").textContent = "Senaryo — Takım "+(i+1)+" · "+TAKIMLAR[i].ad;
+}
+function pickTakim(i){
+  if(state.takim === i+1) return;
+  const elYazisi = otoAlanlar(i).some(([id])=> !varsayilanMi(id, ($("#"+id).value||"").trim()));
+  let doldur = true;
+  if(elYazisi){
+    if(state.takim){
+      const onay = confirm("Takım değiştiriliyor.\n\nTamam: yeni takımın senaryosu ve iki kuralı yüklensin, alanlardaki yazılar değişsin.\nİptal: takım değişmesin, yazdıklarınız kalsın.");
+      if(!onay){ takimIsaretle(state.takim-1); return; }
+    } else {
+      doldur = confirm("Bu takımın hazır senaryosu alanlara yüklensin mi?\n\nTamam: hazır senaryo yüklenir.\nİptal: kendi yazdıklarınız korunur.");
+    }
+  }
+  state.takim = i+1;
+  if(doldur) otoAlanlar(i).forEach(([id,v])=>{ $("#"+id).value = v; });
+  takimIsaretle(i);
+  saveState();
+}
+function pickLevel(l){
+  state.cecrl=l;
+  $$("#cecrl .chip").forEach(c=>c.classList.toggle("sel", c.dataset.l===l));
+  saveState();
+}
+function setDec(btn){
+  state.karar=btn.dataset.dec;
+  $$(".stamp").forEach(s=>s.classList.remove("on"));
+  btn.classList.add("on");
+  saveState();
+}
+function val(id){ const el=$("#"+id); return el ? (el.value||"").trim() : ""; }
+function takimAdi(){ return state.takim ? "Takım "+state.takim+" · "+TAKIMLAR[state.takim-1].ad : "[takım seçilmedi]"; }
+
+function buildPrompt(){
+  const dil = val("f_dil") || "[hedef dil]";
+  const grup = val("f_grup") || "[öğrenci grubu]";
+  const sure = val("f_sure") || "45 saniye";
+  const kelime = {"30 saniye":"65–75","45 saniye":"100–110","60 saniye":"135–145"}[sure] || "100–110";
+  const karakter = val("f_karakter") || "[karakter]";
+  const islev = val("f_islev") || "[hedef dil işlevi]";
+  const durum = val("f_durum") || "[iletişim durumu]";
+  const k1 = val("f_k1") || "(tamamlanacak)";
+  const k2 = val("f_k2") || "(tamamlanacak)";
+  const txt =
+`Bir yabancı dil öğretmenine yardımcı olan kısa senaryo yazarısın.
+
+AMAÇ
+HeyGen'de tek karakterli, sınıfta doğrudan kullanılabilecek bir video için doğal konuşma metni yaz.
+
+BAĞLAM
+- Hedef dil: ${dil}
+- CEFR düzeyi: ${state.cecrl}
+- Öğrenci grubu: ${grup}
+- Yaklaşık süre: ${sure}
+- Konuşan karakter: ${karakter}
+- İletişim durumu: ${durum}
+- Hedef dil işlevi: ${islev}
+
+KURALLAR
+1. Metni tek bir karakter söyleyebilsin.
+2. Sözcükler ve yapılar ${state.cecrl} düzeyine uygun olsun.
+3. Karakterin gerçek bir iletişim ihtiyacı veya çözülecek bir problemi olsun.
+4. Öğrencinin vereceği cevabı karakter adına üretme.
+5. Dil bilgisi açıklaması, çeviri veya model cevap ekleme.
+6. Son cümle öğrenciden doğrudan sözlü bir tepki istesin.
+7. Yaşa uygun, kapsayıcı ve kültürel açıdan güvenli bir bağlam kur.
+8. Süre hedefi ${sure}. Başlangıç tahmini olarak ${kelime} kelime yaz. Bu bir üst sınır değil tahmindir: ${state.cecrl} düzeyinde doğal ve yavaş bir tempo gerekiyorsa daha az kelime kullan.
+9. Metni bir seslendirme aracı doğrudan okuyacak. Sahne yönergesi, parantez içi açıklama, emoji, başlık, yıldız veya tırnak gibi işaretler kullanma.
+
+TAKIM KURALLARI (${takimAdi()})
+10. ${k1}
+11. ${k2}
+
+ÇIKTI
+A. VİDEO METNİ: Yalnızca ${dil} dilinde, HeyGen'e olduğu gibi yapıştırılabilir metin.
+B. ÖĞRETMEN KONTROL NOTU: Türkçe, en fazla üç madde. Düzey, doğallık ve kültürel uygunluk uyarıları.
+
+Kelime sayısını kontrol et. Gereksiz giriş ve kapanış cümlesi ekleme.`;
+  $("#promptOut").textContent = txt;
+  showSectionNote("t2", false);
+  ["f_k1","f_k2"].forEach(f=>markField(f,false));
+  saveState();
+}
+function promptUretildi(){
+  const t = ($("#promptOut").textContent||"").trim();
+  return t && t.indexOf("Yukarıdaki alanları") === -1;
+}
+/* ---------- HEYGEN METNİ ---------- */
+const KELIME_HEDEF = {"30 saniye":[65,75], "45 saniye":[100,110], "60 saniye":[135,145]};
+function metinKelime(){ const t=val("f_metin"); return t ? t.split(/\s+/).filter(Boolean).length : 0; }
+function updateScriptMeter(){
+  const el = $("#metinSayac"); if(!el) return;
+  const sure = val("f_sure") || "45 saniye";
+  const hedef = KELIME_HEDEF[sure] || [100,110];
+  const n = metinKelime();
+  if(!n){ el.textContent = `Henüz metin yok · ${sure} için başlangıç tahmini ${hedef[0]}–${hedef[1]} kelime. Kesin süre ön izlemede ölçülür.`; return; }
+  let sinif="ok", not="tahmin aralığında";
+  if(n < hedef[0]){ const f=hedef[0]-n; sinif = f<=25?"warn":"bad"; not = "tahminin altında"; }
+  else if(n > hedef[1]){ const f=n-hedef[1]; sinif = f<=25?"warn":"bad"; not = "tahminin üstünde"; }
+  el.innerHTML = `${n} kelime · ${sure} için başlangıç tahmini ${hedef[0]}–${hedef[1]} <span class="delta ${sinif}">${not}</span><br>Kelime sayısı süreyi garanti etmez. Konuşma hızı dile ve düzeye göre değişir, kesin süreyi HeyGen ön izlemesinde dinleyerek ölçün.`;
+}
+function indir(metin, ad){
+  const blob = new Blob([metin], {type:"text/plain;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href=url; a.download=ad;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 600);
+}
+function metinYok(){
+  showStepWarning("Önce onaylanan video metnini yukarıdaki alana yapıştırın.");
+  const el=$("#f_metin"); el.classList.add("missing"); el.focus();
+}
+function downloadScript(){
+  const t = val("f_metin");
+  if(!t){ metinYok(); return; }
+  indir(t, "heygen-video-metni" + (state.takim ? "-takim-"+state.takim : "") + ".txt");
+}
+function copyScript(btn){
+  const t = val("f_metin");
+  if(!t){ metinYok(); return; }
+  copyText(t, btn);
+}
+
+function checksOn(sel){ return $$(sel+" .check.on").length; }
+function checksAll(sel){ const c=$$(sel+" .check"); return c.length>0 && [...c].every(e=>e.classList.contains("on")); }
+
+/* ---------- BİLANÇO ---------- */
+function renderReport(){
+  const rows = [
+    ["Takım ve senaryo", takimAdi()],
+    ["Sınıf bağlamı", `${val("f_dil")||"—"} · ${state.cecrl} · ${val("f_grup")||"—"} · ${val("f_sure")||"—"}`],
+    ["Karakter ve dil işlevi", `${val("f_karakter")||"—"} — ${val("f_islev")||"—"}`],
+    ["İlk metinde düzelttiklerimiz", [val("f_duzeltme1"),val("f_duzeltme2")].filter(Boolean).join(" · ") || "—"],
+    ["Eklediğimiz iki takım kuralı", [val("f_k1"),val("f_k2")].filter(Boolean).join(" · ") || "—"],
+    ["İnsan denetimi kararı", (state.karar||"—") + (val("f_gerekce") ? " — çünkü "+val("f_gerekce") : "") + `  (${checksOn("#denetim")}/${DENETIM.length} madde kontrol edildi)`],
+    ["HeyGen’e giden metin", metinKelime() ? metinKelime()+" kelime — tam metin, indirilen notlarda ve ayrı .txt dosyasında" : "—"],
+    ["Video çıktısı", val("f_video") || "Bağlantı girilmedi, ön izleme ile devam edildi"],
+    ["Sınıf görevi", `Önce: ${val("f_once")||"—"} | İzlerken: ${val("f_sirasinda")||"—"} | Sonra: ${val("f_sonra")||"—"}`],
+    ["Toplanacak kanıt", val("f_kanit") || "—"],
+    ["Akran testi ve düzeltme", (val("f_akran")||"—") + " → " + (val("f_revizyon")||"—")]
+  ];
+  $("#reportBox").innerHTML = rows.map(r=>`<div class="r"><b>${r[0]}</b>${r[1]}</div>`).join("");
+}
+function reportText(){
+  renderReport();
+  return [...$$("#reportBox .r")].map(r=>{
+    const b=r.querySelector("b").textContent;
+    return b+": "+r.textContent.replace(b,"").trim();
+  }).join("\n");
+}
+function copyReport(btn){ copyText(reportText(), btn); }
+function downloadNotes(){
+  const cizgi = "============================================================";
+  const txt = [
+    "01 · PROMPTTAN EKRANA",
+    "Yabancı Dil Öğretiminde Yapay Zeka Destekli Mikro Video Üretimi ve İnsan Denetiminde Konuşma Görevi Tasarımı",
+    "Bilfen Çamlıca Okulları · 25 Ağustos 2026",
+    "Dr. Öğr. Üyesi Naci Serhat Başkan — Marmara Üniversitesi, Atatürk Eğitim Fakültesi",
+    cizgi, "", reportText(), "",
+    cizgi, "HEYGEN’E GİDEN VİDEO METNİ", cizgi, val("f_metin") || "(yapıştırılmadı)", "",
+    cizgi, "VİDEO METNİ PROMPTU", cizgi, $("#promptOut").textContent
+  ].join("\n");
+  indir(txt, "01-prompttan-ekrana-takim-notlari.txt");
+}
+
+/* ---------- KOPYALA ---------- */
+function copyText(t, btn){
+  const done=()=>{ if(btn){const o=btn.textContent;btn.textContent="Kopyalandı ✓";btn.classList.add("ok");setTimeout(()=>{btn.textContent=o;btn.classList.remove("ok");},1400);} };
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done).catch(()=>fallback(t,done)); }
+  else fallback(t,done);
+}
+function fallback(t,cb){ const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);cb&&cb(); }
+$$(".copy").forEach(b=> b.addEventListener("click",()=> copyText($("#"+b.dataset.copy).textContent, b)));
+
+/* ---------- ADIM KİLİTLERİ ---------- */
+const stateProgress = { maxUnlocked: 0 };
+function stepIndex(id){ return STEPS.indexOf(id); }
+function markUnlocked(id){
+  const i = stepIndex(id);
+  if(i > stateProgress.maxUnlocked){
+    stateProgress.maxUnlocked = i;
+    localStorage.setItem(KEY_LOCK, String(i));
+  }
+  refreshStepLocks();
+}
+function getMaxUnlocked(){
+  const saved = +(localStorage.getItem(KEY_LOCK) || 0);
+  stateProgress.maxUnlocked = Math.max(stateProgress.maxUnlocked, isNaN(saved)?0:saved);
+  return stateProgress.maxUnlocked;
+}
+function canOpenStep(id){ return stepIndex(id) <= getMaxUnlocked(); }
+function showStepWarning(message){
+  const w = $("#stepWarning"); if(!w) return;
+  w.textContent = message || "Bu adıma geçmeden önce bulunduğunuz adımı tamamlayın.";
+  w.classList.add("show");
+  clearTimeout(window.__warnTimer);
+  window.__warnTimer = setTimeout(()=>w.classList.remove("show"), 2400);
+}
+function refreshStepLocks(){
+  const max = getMaxUnlocked();
+  $$(".pill").forEach(p=>{
+    const i = stepIndex(p.dataset.s);
+    p.classList.toggle("locked", i > max);
+    p.classList.toggle("done", i < max);
+    p.setAttribute("aria-disabled", i > max ? "true" : "false");
+  });
+}
+function tryGo(id){
+  if(canOpenStep(id)) go(id);
+  else showStepWarning(`Önce “${STEP_LABELS[currentStep()]}” adımını tamamlayın.`);
+}
+function fieldFilled(id){ const el=$("#"+id); return !!(el && el.value.trim()); }
+function markField(id,on){ const el=$("#"+id); if(el) el.classList.toggle("missing", !!on); }
+function showSectionNote(id,show){ const n=$("#note_"+id); if(n) n.classList.toggle("show", !!show); }
+function clearValidationMarks(){
+  $$(".missing").forEach(el=>el.classList.remove("missing"));
+  $$(".need-selection").forEach(el=>el.classList.remove("need-selection"));
+  $$(".validation-note.show").forEach(el=>el.classList.remove("show"));
+}
+function validateStep(id, show){
+  if(show) clearValidationMarks();
+  let ok = true;
+  const missing = [];
+
+  if(id==="kapak" || id==="bilanco" || id==="kapanis") return true;
+
+  if(id==="kurulum"){
+    if(!state.takim){ ok=false; if(show) $("#ggrid").classList.add("need-selection"); }
+    if(!checksAll("#hazirlik")){ ok=false; if(show) $("#hazirlik").classList.add("need-selection"); }
+  }
+  if(id==="t1"){
+    ["f_dil","f_karakter","f_islev","f_durum"].forEach(f=>{ if(!fieldFilled(f)){ ok=false; missing.push(f);} });
+  }
+  if(id==="t2"){
+    ["f_k1","f_k2","f_duzeltme1","f_duzeltme2"].forEach(f=>{ if(!fieldFilled(f)){ ok=false; missing.push(f);} });
+    if(!promptUretildi()) ok=false;
+  }
+  if(id==="t3"){
+    if(!checksAll("#denetim")){ ok=false; if(show) $("#denetim").classList.add("need-selection"); }
+    if(!state.karar){ ok=false; if(show) $(".decision").classList.add("need-selection"); }
+    if(!fieldFilled("f_gerekce")){ ok=false; missing.push("f_gerekce"); }
+  }
+  if(id==="t4"){
+    if(!fieldFilled("f_metin")){ ok=false; missing.push("f_metin"); }
+    if(!checksAll("#uretim")){ ok=false; if(show) $("#uretim").classList.add("need-selection"); }
+  }
+  if(id==="t5"){
+    ["f_once","f_sirasinda","f_sonra","f_kanit"].forEach(f=>{ if(!fieldFilled(f)){ ok=false; missing.push(f);} });
+  }
+  if(id==="t6"){
+    ["f_akran","f_revizyon"].forEach(f=>{ if(!fieldFilled(f)){ ok=false; missing.push(f);} });
+    if(!checksAll("#teslim")){ ok=false; if(show) $("#teslim").classList.add("need-selection"); }
+  }
+
+  if(show && !ok){
+    missing.forEach(f=>markField(f,true));
+    showSectionNote(id,true);
+    const first = missing.length ? $("#"+missing[0]) : null;
+    if(first) first.focus({preventScroll:false});
+    const msg = {
+      kurulum:"Devam etmek için bir takım seçin ve dört hazırlık maddesini işaretleyin.",
+      t1:"Devam etmek için bu ekrandaki dört alanı doldurun.",
+      t2:"Devam etmek için kuralları yazın, promptu üretin ve iki düzeltme notunu ekleyin.",
+      t3:"Devam etmek için yedi maddeyi kontrol edin, karar verin ve gerekçesini yazın.",
+      t4:"Devam etmek için onaylanan metni yapıştırın ve üç üretim maddesini işaretleyin.",
+      t5:"Devam etmek için üç aşamalı görevi ve kanıtı yazın.",
+      t6:"Devam etmek için akran geri bildirimini yazın ve teslim kontrolünü tamamlayın."
+    }[id] || "Devam etmek için eksik alanları tamamlayın.";
+    showStepWarning(msg);
+  }
+  return ok;
+}
+function nextStep(id){
+  const current = currentStep();
+  if(!validateStep(current, true)) return;
+  markUnlocked(id);
+  go(id);
+}
+
+/* ---------- GEZİNME ---------- */
+function go(id){
+  STEPS.forEach(s=>$("#"+s).classList.remove("show"));
+  $("#"+id).classList.add("show");
+  $$(".pill").forEach(p=>p.classList.toggle("active", p.dataset.s===id));
+  centerPill();
+  updateProgress(id);
+  refreshStepLocks();
+  if(id==="bilanco") renderReport();
+  window.scrollTo({top:0,behavior:"smooth"});
+  setTimer(id);
+  autoStartTimerIfNeeded();
+  saveState();
+}
+function centerPill(){
+  const wrap=$("#pills"), ap=wrap.querySelector(".pill.active");
+  if(!ap) return;
+  const hedef = ap.offsetLeft - (wrap.clientWidth - ap.clientWidth)/2;
+  wrap.scrollTo({left: Math.max(0,hedef), behavior:"smooth"});
+}
+function goBack(){ const i=STEPS.indexOf(currentStep()); if(i>0) go(STEPS[i-1]); }
+function currentStep(){ return STEPS.find(s=>$("#"+s).classList.contains("show")) || "kapak"; }
+function progressFor(id){ const i=STEPS.indexOf(id); return i<0?0:Math.round((i/(STEPS.length-1))*100); }
+function updateProgress(id){ const bar=$("#progressBar"); if(bar) bar.style.width = progressFor(id)+"%"; }
+
+/* ---------- SAYAÇ ---------- */
+let tSec=0, tId=null, tRunning=false;
+function fmt(s){ const m=Math.floor(s/60), x=s%60; return (m<10?"0":"")+m+":"+(x<10?"0":"")+x; }
+function setTimer(id){
+  stopTimer();
+  const dur = +(($("#"+id).dataset.dur)||0);
+  tSec = dur; tRunning=false;
+  $("#clock").className="clock";
+  if(dur>0){ $("#clock").textContent=fmt(dur); $("#tStart").textContent="▶"; }
+  else { $("#clock").textContent="—"; }
+}
+function tick(){
+  tSec--; $("#clock").textContent = fmt(Math.max(tSec,0));
+  if(tSec<=0){ tSec=0; stopTimer(); $("#clock").className="clock done"; $("#clock").textContent="00:00"; }
+}
+function stopTimer(){ if(tId){clearInterval(tId);tId=null;} tRunning=false; $("#tStart").textContent="▶"; $("#clock").classList.remove("run"); }
+function autoStartTimerIfNeeded(){
+  const id = currentStep();
+  if($("#"+id).dataset.dur===undefined) return;
+  if(tSec>0 && !tRunning){
+    tRunning=true; $("#tStart").textContent="⏸"; $("#clock").className="clock run";
+    if(tId) clearInterval(tId);
+    tId=setInterval(tick,1000);
+  }
+}
+$("#tStart").addEventListener("click",()=>{
+  if($("#"+currentStep()).dataset.dur===undefined) return;
+  if(tRunning) stopTimer();
+  else if(tSec>0){ tRunning=true; $("#tStart").textContent="⏸"; $("#clock").className="clock run"; tId=setInterval(tick,1000); }
+});
+$("#tReset").addEventListener("click",()=> setTimer(currentStep()));
+
+/* ---------- KAYIT ---------- */
+function saveState(){
+  const data = { takim:state.takim, cecrl:state.cecrl, karar:state.karar, alanlar:{}, kutular:{}, prompt:$("#promptOut").textContent, maxUnlocked:stateProgress.maxUnlocked };
+  $$("input.t, textarea.t, select.t").forEach(el=> data.alanlar[el.id]=el.value);
+  ["hazirlik","denetim","uretim","teslim"].forEach(g=>{
+    data.kutular[g] = [...$$("#"+g+" .check")].map(x=>x.classList.contains("on"));
+  });
+  try{ localStorage.setItem(KEY_STATE, JSON.stringify(data)); }catch(e){}
+}
+function loadState(){
+  try{
+    const raw = localStorage.getItem(KEY_STATE);
+    if(!raw) return;
+    const d = JSON.parse(raw);
+    if(d.alanlar) Object.entries(d.alanlar).forEach(([id,v])=>{ const el=$("#"+id); if(el) el.value=v; });
+    if(d.cecrl) pickLevel(d.cecrl);
+    if(d.takim){
+      state.takim = d.takim;
+      const i = d.takim-1;
+      $$(".gcard").forEach(c=>c.classList.toggle("sel", +c.dataset.i===i));
+      $("#temaEtiketi").textContent = "Senaryo — Takım "+d.takim+" · "+TAKIMLAR[i].ad;
+    }
+    if(d.karar){ const b=[...$$(".stamp")].find(x=>x.dataset.dec===d.karar); if(b){ state.karar=d.karar; b.classList.add("on"); } }
+    if(d.kutular) Object.entries(d.kutular).forEach(([g,arr])=>{
+      $$("#"+g+" .check").forEach((el,i)=>{
+        const isaretli = !!arr[i];
+        el.classList.toggle("on", isaretli);
+        const kutu = el.querySelector("input[type=checkbox]");
+        if(kutu) kutu.checked = isaretli;
+      });
+    });
+    if(d.prompt) $("#promptOut").textContent = d.prompt;
+    if(typeof d.maxUnlocked === "number"){
+      stateProgress.maxUnlocked = Math.max(stateProgress.maxUnlocked, d.maxUnlocked);
+      localStorage.setItem(KEY_LOCK, String(stateProgress.maxUnlocked));
+    }
+  }catch(e){}
+}
+document.addEventListener("input", e=>{
+  saveState();
+  if(e.target.id === "f_metin") updateScriptMeter();
+  if(e.target.classList && e.target.classList.contains("t")){
+    e.target.classList.remove("missing");
+    showSectionNote(currentStep(), false);
+  }
+});
+document.addEventListener("change", e=>{
+  if(e.target.type === "checkbox"){
+    const c = e.target.closest(".check");
+    if(c){
+      c.classList.toggle("on", e.target.checked);
+      if(c.parentElement) c.parentElement.classList.remove("need-selection");
+    }
+  }
+  saveState();
+  if(e.target.id === "f_sure") updateScriptMeter();
+});
+document.addEventListener("click", e=>{
+  if(e.target.closest(".gcard")) $("#ggrid").classList.remove("need-selection");
+  const c = e.target.closest(".check");
+  if(c && c.parentElement) c.parentElement.classList.remove("need-selection");
+  if(e.target.closest(".stamp")) $(".decision").classList.remove("need-selection");
+});
+
+/* ---------- TEMA ---------- */
+function setTheme(mode){ document.body.classList.toggle("dark", mode==="dark"); localStorage.setItem(KEY_THEME, mode); }
+$("#themeToggle").addEventListener("click", ()=> setTheme(document.body.classList.contains("dark") ? "light" : "dark"));
+if(localStorage.getItem(KEY_THEME)==="dark") document.body.classList.add("dark");
+
+/* ---------- SIFIRLA ---------- */
+function resetAll(){
+  if(!confirm("Bu atölyedeki bütün yanıtlar, işaretler ve ilerleme silinsin mi?")) return;
+  localStorage.removeItem(KEY_STATE); localStorage.removeItem(KEY_LOCK);
+  $$("input.t, textarea.t").forEach(el=> el.value="");
+  $$("select.t").forEach(el=> el.selectedIndex=0);
+  $("#f_dil").value="İngilizce"; $("#f_grup").value="Ortaokul"; $("#f_sure").value="45 saniye";
+  $$(".check").forEach(el=>{ el.classList.remove("on"); const k=el.querySelector("input[type=checkbox]"); if(k) k.checked=false; });
+  $$(".gcard").forEach(el=> el.classList.remove("sel"));
+  $$(".stamp").forEach(el=> el.classList.remove("on"));
+  state.takim=null; state.karar=null; state.cecrl="A2"; pickLevel("A2");
+  $("#temaEtiketi").textContent="—";
+  $("#promptOut").textContent="Yukarıdaki alanları doldurup “Promptu üret” düğmesine basın.";
+  updateScriptMeter();
+  clearValidationMarks();
+  stateProgress.maxUnlocked=0; localStorage.setItem(KEY_LOCK,"0");
+  refreshStepLocks(); go("kapak");
+}
+$("#resetAll").addEventListener("click", resetAll);
+
+/* ---------- BAŞLAT ---------- */
+getMaxUnlocked();
+loadState();
+updateScriptMeter();
+refreshStepLocks();
+go("kapak");
+</script>
+<div class="step-warning" id="stepWarning">Bu adıma geçmeden önce bulunduğunuz adımı tamamlayın.</div>
+</body>
+</html>
